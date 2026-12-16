@@ -1,6 +1,6 @@
 {
   "name": "infinity-datalab",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Infinity DataLab CRM data audit and review workspace",
   "main": "app.js",

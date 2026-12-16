@@ -26,14 +26,14 @@ for(const entry of [origin,...(process.env.DATALAB_EXTRA_ORIGINS||'').split(',')
  origins.add(u.origin);
 }
 if(insecure){const u=new URL(origin);origins.add(`http://127.0.0.1:${u.port||80}`);origins.add(`http://localhost:${u.port||80}`);}
-// OTP is an optional alternative to password login, never a public signup flow.
+// Email verification supports registration and optional passwordless sign-in.
 const rawOtpEmails=process.env.DATALAB_OTP_EMAILS||'';
-const mailKey=process.env.RESEND_API_KEY||'', mailFrom=process.env.DATALAB_OTP_FROM||'';
+const mailKey=(process.env.RESEND_API_KEY||'').trim(), mailFrom=(process.env.DATALAB_OTP_FROM||'').trim();
 const validEmail=v=>v.length<=254&&/^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(v);
 const allowedEmails=new Set(rawOtpEmails.split(',').map(v=>v.trim().toLowerCase()).filter(Boolean));
 const otpEnabled=Boolean(mailKey&&mailFrom&&!/[\r\n]/.test(mailFrom));
 if(allowedEmails.size>100||[...allowedEmails].some(v=>!validEmail(v))){console.error('Invalid DATALAB_OTP_EMAILS. See LOCAL_SQLITE_SETUP.md.');process.exit(1);}
-if((rawOtpEmails||mailKey||mailFrom)&&!otpEnabled){console.warn('Email OTP disabled: configure RESEND_API_KEY and DATALAB_OTP_FROM to enable delivery. Password login remains available.');delete process.env.RESEND_API_KEY;delete process.env.DATALAB_OTP_FROM;}
+if(!otpEnabled){const missing=[!mailKey?'RESEND_API_KEY':'',!mailFrom||/[\r\n]/.test(mailFrom)?'DATALAB_OTP_FROM':''].filter(Boolean);console.warn('Email verification disabled: check '+missing.join(', ')+'. Password login and administrator-created accounts remain available.');delete process.env.RESEND_API_KEY;delete process.env.DATALAB_OTP_FROM;}
 const store=require('./storage-backend'), workspaceApi=require('./workspace-api'), portal=read('portal.html');
 async function initialize(){await store.seed(username,process.env.DATALAB_ADMIN_NAME||username,'admin');if((await store.user(username))?.role!=='admin')throw Error('Configured administrator must be an admin account.');for(const address of allowedEmails)await store.seed(address,address,'reviewer');}
 async function isAuthorizedEmail(address){return !!(validEmail(address)&&(await store.user(address))?.active);}
@@ -62,7 +62,9 @@ function loginPage(req,res,code=200,msg='',mode='password'){
  const step=mode==='verify'?'verify':mode==='email'?'email':'password';
  const form=step==='password'?`<form method="post" action="/login"><h2>Sign in with password</h2><p>Use your authorized workspace account.</p><label for="username">Username or email</label><input id="username" name="username" autocomplete="username" required maxlength="254"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button type="submit" class="auth-link auth-primary">Sign in</button></form>`:step==='email'?`<form method="post" action="/otp/request"><h2>Sign in with email</h2><p>Enter an authorized email address to receive a 6-digit code.</p><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com"><button type="submit" class="auth-link auth-primary">Send verification code</button></form>`:`<form method="post" action="/otp/verify"><h2>Enter verification code</h2><p>If your email is authorized and delivery succeeds, a code will arrive shortly. It expires after 5 minutes.</p><label for="code">6-digit code</label><input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000"><button type="submit" class="auth-link auth-primary">Verify &amp; sign in</button></form><p class="otp-resend"><a href="/login?method=email">Request another code / change email</a><small>Wait at least 60 seconds before requesting another code.</small></p>`;
  const tabs=otpEnabled?`<nav class="auth-methods" aria-label="Sign-in method"><a href="/login" ${step==='password'?'aria-current="page"':''}>Password</a><a href="/login?method=email" ${step!=='password'?'aria-current="page"':''}>Email OTP</a></nav>`:'';
- send(req,res,code,login.replace('{{METHODS}}',tabs).replace('{{MESSAGE}}',msg).replace('{{FORM}}',form).replace('{{REGISTER}}','<a href="/register">Create an account</a>'));
+ const notice=msg||(!otpEnabled?'Email registration and OTP sign-in are temporarily unavailable. Contact your administrator for an account or sign in with your password.':'');
+ const registration=otpEnabled?'<a href="/register">Create an account</a>':'<span>Create an account — email setup pending</span>';
+ send(req,res,code,login.replace('{{METHODS}}',tabs).replace('{{MESSAGE}}',notice).replace('{{FORM}}',form).replace('{{REGISTER}}',registration));
 }
 async function startSession(req,res,id){if(!(await store.user(id))?.active)return loginPage(req,res,401,'Account unavailable.');const previous=await session(req);if(previous)sessions.delete(previous);if(sessions.size>=5000)return loginPage(req,res,503,'Too many active sessions. Try again later.');clearChallenge(req);const token=crypto.randomBytes(32).toString('hex');sessions.set(token,{id,expires:Date.now()+ttl});await store.login(id);res.setHeader('Set-Cookie',[cookie(token,ttl/1000),cookie('',0,otpCookie)]);return redirect(res,'/dashboard');}
 function originOK(req){return origins.has(req.headers.origin)&&req.headers['sec-fetch-site']!=='cross-site';}

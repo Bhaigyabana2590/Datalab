@@ -1,4 +1,4 @@
-# Infinity DataLab 1.4.0
+# Infinity DataLab 1.4.1
 
 Login-first CRM auditing, individual dashboards, saved workspaces, custom audit rules, Appointments and Sales Performance. This is the complete Node.js source folder, not a static demo.
 
@@ -12,8 +12,8 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for GitHub upload, Supabase setup SQL, privat
 - `home.html` — protected Appointments and Sales Performance.
 - `workspace-api.js` — protected account and workspace endpoints.
 - `storage-backend.js`, `supabase-store.js`, `store.js` — selectable Supabase or SQLite database.
-- `supabase/setup.sql` — run in Supabase SQL Editor before selecting Supabase storage.
-- `.env.example` — environment variable names only (set actual values in hosting secrets).
+- `supabase/setup.sql` — schema for fresh projects only; your Datalab project is already initialized.
+- `.env.example` — configuration template with your project URL; set secret values in hosting settings.
 - `.github/workflows/check.yml` — GitHub validation checks; no automatic production deployment.
 
 ## Local testing
@@ -22,4 +22,4 @@ Run `npm ci`, `npm run check`, `npm test`. Tests start an isolated local SQLite 
 
 ## Scope and limitations
 
-Server-side custom authentication (not Supabase Auth), optional Supabase PostgreSQL data storage, one application instance, no public registration access until email verification and admin approval. Supabase schema and actual email delivery require live configuration and verification. Sales/Appointment targets are browser-local. Shared editing, managed Auth migration, SQLite-to-Supabase migration, and production audit remain outstanding. See DEPLOYMENT.md for further details.
+Server-side custom authentication (not Supabase Auth), optional Supabase PostgreSQL data storage, one application instance, no public registration access until email verification and admin approval. Supabase schema is initialized and database permissions verified; actual hosted API connectivity and email delivery require live verification. Sales/Appointment targets are browser-local. Shared editing, managed Auth migration, SQLite-to-Supabase migration, and production audit remain outstanding. See DEPLOYMENT.md for further details.

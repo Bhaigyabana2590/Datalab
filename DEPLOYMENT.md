@@ -1,25 +1,25 @@
-# Infinity DataLab 1.4.0 | GitHub → Supabase → GoDaddy
+# Infinity DataLab 1.4.1 | GitHub → Supabase → GoDaddy
 
 ## 1. Upload the repository
 
-Extract the ZIP. In the existing GitHub repo `bhaigyabanibs-lab/unique-biscochitos-ce2484`, create a new branch `datalab-auth-supabase` from main. Upload the CONTENTS of this folder at the repository root (including hidden `.github`, `.gitignore` and `.env.example` files). GitHub web upload may not include hidden files: Git CLI or GitHub Desktop is recommended. Remove obsolete static `index.html`, `Netlify.toml` / `netlify.toml`, `_redirects` and other legacy deployment files from the new branch only. Do NOT replace the live main branch or static publish directory yet. Make the source repository private. Do not publish `private/`, `home.html` or any HTML directly using static hosting; these are server templates, not standalone public pages.
+The current repository is https://github.com/Bhaigyabana2590/Datalab, branch `main`. Commit `16ebd8cf9e9a466453802cd55a17e6b428f17ab7` restored the protected application, SQL setup and most test files. One local server test file was not uploaded. This ZIP contains the complete original v1.4 source plus updated deployment instructions and public project URL. For ZIP deployment, extract all files including nested folders and dotfiles, at the application root. For GitHub deployment, select the current repository and main branch. Keep secrets out of GitHub; making the repository private is recommended. Do not publish `private/`, `home.html` or any HTML directly using static hosting; these are server templates, not standalone public pages.
 
 CI runs the syntax checks and local/mock tests on Node 22 and 24. It does not publish or require any production secrets. A host must run `npm start` and serve the HTTP app, not a static directory. The old Netlify or GitHub Pages connection cannot serve this Node server as-is. Repoint any existing static connection only after the authenticated Node deployment is tested; otherwise it can bypass the login UI.
 
 ## 2. Supabase (server database)
 
-Create a dedicated project in https://supabase.com/dashboard. Open SQL Editor, paste `supabase/setup.sql`, and run. It creates `datalab_users`, `datalab_workspaces`, and `datalab_activity`. RLS is enabled and no browser roles are granted access. Keep the Data API enabled with public schema exposed for the server; only service_role can access these tables. In the project's API settings copy the Project URL and a **secret** (`sb_secret_...`) API key. Use hosting secrets, never the browser or GitHub. Legacy service_role key is also supported using `SUPABASE_SERVICE_ROLE_KEY` instead of `SUPABASE_SECRET_KEY`; prefer the new secret key. The secret bypasses RLS, so server-side role and owner checks are essential. Review grants and Supabase security advisors before production.
+The existing Datalab project is https://supabase.com/dashboard/project/pzibiqsnryxyfitvlajx. Its three tables were created and verified on 2026-12-16 (migration `20261216151244`, `initialize_datalab_v1_4`). Do not rerun `supabase/setup.sql` for this project; it is retained for fresh installations. The verified tables are `datalab_users`, `datalab_workspaces`, and `datalab_activity`. RLS is enabled and no browser roles are granted access. Keep the Data API enabled with public schema exposed for the server; only service_role can access these tables. In the project's API settings copy the Project URL and a **secret** (`sb_secret_...`) API key. Use hosting secrets, never the browser or GitHub. Legacy service_role key is also supported using `SUPABASE_SERVICE_ROLE_KEY` instead of `SUPABASE_SECRET_KEY`; prefer the new secret key. The secret bypasses RLS, so server-side role and owner checks are essential. Review grants and Supabase security advisors before production.
 
 This release uses the existing custom server authentication (scrypt hashes, Resend email OTP, in-memory sessions) with Supabase PostgreSQL storage. It does NOT use Supabase Auth's managed identity accounts, SMTP, Auth user list or Storage buckets. All data is in the three tables, with workspace snapshots encrypted before transfer. Names, account emails, company names, workspace metadata and activity are not application-encrypted; treat them as confidential. Sales/Appointment targets still use account-scoped browser storage. One Node instance only; in-memory login sessions, rate limits and pending email verification codes reset on process restart. Verified pending accounts and saved projects persist in Supabase. Use a separate project for staging if testing with live data; ideally test with fake datasets only.
 
 ## 3. GoDaddy Node.js Hosting
 
-In the GoDaddy Hosting dashboard, create a Node.js app and use GitHub as the source; select the new branch, not main. Verify the plan supports Node.js and a custom domain. Use Node.js 22.13+ (or 24), root `package.json`, `npm ci`, and `npm start` (entry `app.js`). No build command required. Leave PORT to hosting. The app binds to `0.0.0.0` unless explicitly configured otherwise. Never enable `DATALAB_LOCAL_HTTP` in hosted production. Set the variables below in the hosting app's private environment/secrets settings (not a committed .env file). Set the preview HTTPS hostname as `DATALAB_ORIGIN` initially; later change it to the live origin, or allow both exact origins via `DATALAB_EXTRA_ORIGINS`. Do not use wildcard origins.
+In the GoDaddy Hosting dashboard, create a Node.js app and use GitHub as the source; select `main` in `Bhaigyabana2590/Datalab`. Verify the plan supports Node.js and a custom domain. Use Node.js 22.13+ (or 24), root `package.json`, `npm ci`, and `npm start` (entry `app.js`). No build command required. Leave PORT to hosting. The app binds to `0.0.0.0` unless explicitly configured otherwise. Never enable `DATALAB_LOCAL_HTTP` in hosted production. Set the variables below in the hosting app's private environment/secrets settings (not a committed .env file). Set the preview HTTPS hostname as `DATALAB_ORIGIN` initially; later change it to the live origin, or allow both exact origins via `DATALAB_EXTRA_ORIGINS`. Do not use wildcard origins.
 
 | Setting | Value |
 |---|---|
 | DATALAB_STORAGE | supabase |
-| SUPABASE_URL | Project URL from Supabase |
+| SUPABASE_URL | https://pzibiqsnryxyfitvlajx.supabase.co |
 | SUPABASE_SECRET_KEY | Secret API key, server-only |
 | DATALAB_USERNAME | Your chosen administrator email |
 | DATALAB_ADMIN_PASSWORD | Strong unique password (12–256 chars) |
@@ -54,3 +54,7 @@ This is a new database backend, not an automated migration. If an existing SQLit
 - Supabase Data API: https://supabase.com/docs/guides/api
 - GoDaddy GitHub sync: https://www.godaddy.com/en-uk/help/sync-my-app-to-github-using-node-js-hosting-43135
 - GoDaddy Node.js hosting: https://www.godaddy.com/en-in/hosting/nodejs
+
+## Email setup and GitHub sync (v1.4.1)
+
+Registration and Email OTP are intentionally disabled until both `RESEND_API_KEY` and `DATALAB_OTP_FROM` are configured. Verify the sender domain in Resend and use a sender address on that domain. Set both secrets in the GoDaddy preview environment and in production; settings may differ. Restart or update the preview, test a real code using a test account, and then publish to live. Password login and administrator-created accounts remain available. The startup log names missing settings without printing values. Do not disable verification or use demo codes in production. Keep the existing encryption key unchanged. In GoDaddy Node.js Hosting select Update Preview to pull `Bhaigyabana2590/Datalab` branch `main`, then Publish to Live after testing. A GitHub push alone does not publish the site.
