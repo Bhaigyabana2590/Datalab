@@ -3,7 +3,9 @@ const http=require('node:http'), fs=require('node:fs'), path=require('node:path'
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
 const config=require('./config');
 config.load();
-const home=read('home.html'), login=read('login.html'), workspace=read('private/index.html');
+const previewBanner='<div role="status" style="padding:12px;text-align:center;background:#fff1dc;color:#75451d;font-size:14px">TEST PREVIEW — synthetic data only. Sessions and saved work are temporary; real email is disabled.</div>';
+const previewPage=s=>process.env.DATALAB_VERCEL_PREVIEW==='1'?s.replace(/<body([^>]*)>/i,(_,attrs)=>'<body'+attrs+'>'+previewBanner):s;
+const home=previewPage(read('home.html')), login=previewPage(read('login.html')), workspace=previewPage(read('private/index.html'));
 const username=(process.env.DATALAB_USERNAME||'').trim().toLowerCase();
 let hash=process.env.DATALAB_PASSWORD_HASH||'';
 // Convenient hosting-panel alternative. Existing hash always takes precedence.
@@ -34,7 +36,7 @@ const allowedEmails=new Set(rawOtpEmails.split(',').map(v=>v.trim().toLowerCase(
 const otpEnabled=Boolean(mailKey&&mailFrom&&!/[\r\n]/.test(mailFrom));
 if(allowedEmails.size>100||[...allowedEmails].some(v=>!validEmail(v))){console.error('Invalid DATALAB_OTP_EMAILS. See LOCAL_SQLITE_SETUP.md.');process.exit(1);}
 if(!otpEnabled){const missing=[!mailKey?'RESEND_API_KEY':'',!mailFrom||/[\r\n]/.test(mailFrom)?'DATALAB_OTP_FROM':''].filter(Boolean);console.warn('Email verification disabled: check '+missing.join(', ')+'. Password login and administrator-created accounts remain available.');delete process.env.RESEND_API_KEY;delete process.env.DATALAB_OTP_FROM;}
-const store=require('./storage-backend'), workspaceApi=require('./workspace-api'), portal=read('portal.html');
+const store=require('./storage-backend'), workspaceApi=require('./workspace-api'), portal=previewPage(read('portal.html'));
 async function initialize(){await store.seed(username,process.env.DATALAB_ADMIN_NAME||username,'admin');if((await store.user(username))?.role!=='admin')throw Error('Configured administrator must be an admin account.');for(const address of allowedEmails)await store.seed(address,address,'reviewer');}
 async function isAuthorizedEmail(address){return !!(validEmail(address)&&(await store.user(address))?.active);}
 async function accountFor(req){const token=await session(req);const info=token&&sessions.get(token);if(!info)return null;const account=await store.user(info.id);return account?.active&&sessions.has(token)?account:null;}
@@ -183,7 +185,10 @@ const server=http.createServer(async(req,res)=>{
 server.requestTimeout=15000;server.headersTimeout=10000;
 const host=insecure?'127.0.0.1':(process.env.HOST||'0.0.0.0');
 server.on('error',err=>{console.error('Unable to listen:',err.code||err.name, 'Check PORT and hosting startup settings.');process.exitCode=1;});
-initialize().then(()=>{if(/^\d+$/.test(String(port)))server.listen(Number(port),host,()=>console.log('Infinity DataLab is listening on '+host+':'+server.address().port));
+if(process.env.DATALAB_VERCEL_PREVIEW==='1'){
+ const ready=initialize();
+ module.exports=async(req,res)=>{try{await ready;server.emit('request',req,res);}catch{res.statusCode=503;res.end('Preview initialization failed');}};
+}else initialize().then(()=>{if(/^\d+$/.test(String(port)))server.listen(Number(port),host,()=>console.log('Infinity DataLab is listening on '+host+':'+server.address().port));
 else if(!insecure)server.listen(port,()=>console.log('Infinity DataLab is listening on the hosting socket.'));
 else throw Error('Local mode requires a numeric PORT.');
 
