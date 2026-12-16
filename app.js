@@ -3,7 +3,7 @@ const http=require('node:http'), fs=require('node:fs'), path=require('node:path'
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
 const config=require('./config');
 config.load();
-const previewBanner='<div role="status" style="padding:12px;text-align:center;background:#fff1dc;color:#75451d;font-size:14px">TEST PREVIEW — synthetic data only. Sessions and saved work are temporary; real email is disabled.</div>';
+const previewBanner='<div role="status" style="padding:12px;text-align:center;background:#fff1dc;color:#75451d;font-size:14px">STAGING — synthetic data only. Saved work and login sessions use a separate test database. Real email is disabled.</div>';
 const previewPage=s=>process.env.DATALAB_VERCEL_PREVIEW==='1'?s.replace(/<body([^>]*)>/i,(_,attrs)=>'<body'+attrs+'>'+previewBanner):s;
 const home=previewPage(read('home.html')), login=previewPage(read('login.html')), workspace=previewPage(read('private/index.html'));
 const username=(process.env.DATALAB_USERNAME||'').trim().toLowerCase();
@@ -33,21 +33,22 @@ const rawOtpEmails=process.env.DATALAB_OTP_EMAILS||'';
 const mailKey=(process.env.RESEND_API_KEY||'').trim(), mailFrom=(process.env.DATALAB_OTP_FROM||'').trim();
 const validEmail=v=>v.length<=254&&/^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(v);
 const allowedEmails=new Set(rawOtpEmails.split(',').map(v=>v.trim().toLowerCase()).filter(Boolean));
-const otpEnabled=Boolean(mailKey&&mailFrom&&!/[\r\n]/.test(mailFrom));
+const otpEnabled=false; // Persistent OTP challenges are not yet implemented for staging.
 if(allowedEmails.size>100||[...allowedEmails].some(v=>!validEmail(v))){console.error('Invalid DATALAB_OTP_EMAILS. See LOCAL_SQLITE_SETUP.md.');process.exit(1);}
 if(!otpEnabled){const missing=[!mailKey?'RESEND_API_KEY':'',!mailFrom||/[\r\n]/.test(mailFrom)?'DATALAB_OTP_FROM':''].filter(Boolean);console.warn('Email verification disabled: check '+missing.join(', ')+'. Password login and administrator-created accounts remain available.');delete process.env.RESEND_API_KEY;delete process.env.DATALAB_OTP_FROM;}
 const store=require('./storage-backend'), workspaceApi=require('./workspace-api'), portal=previewPage(read('portal.html'));
+const stagingAuth=require('./staging-auth');
 async function initialize(){await store.seed(username,process.env.DATALAB_ADMIN_NAME||username,'admin');if((await store.user(username))?.role!=='admin')throw Error('Configured administrator must be an admin account.');for(const address of allowedEmails)await store.seed(address,address,'reviewer');}
 async function isAuthorizedEmail(address){return !!(validEmail(address)&&(await store.user(address))?.active);}
-async function accountFor(req){const token=await session(req);const info=token&&sessions.get(token);if(!info)return null;const account=await store.user(info.id);return account?.active&&sessions.has(token)?account:null;}
+async function accountFor(req){const token=await session(req);const info=token&&await stagingAuth.get(token);if(!info)return null;const account=await store.user(info.account_id);return account?.active?account:null;}
 function accountScope(account){return crypto.createHmac('sha256',Buffer.from(process.env.DATALAB_DATA_KEY,'hex')).update('browser-scope:'+account.id).digest('hex');}
 function personalPage(html,account){return html.replaceAll('__DATALAB_ACCOUNT_SCOPE__',accountScope(account));}
-function revoke(id){for(const [token,v] of sessions)if(v.id===id)sessions.delete(token);for(const [token,v] of challenges)if(v.email===id)removeChallenge(token);}
+async function revoke(id){await stagingAuth.revoke(id);}
 const otpCookie=insecure?'datalab_local_otp':'__Host-datalab_otp';
 const otpSecret=crypto.randomBytes(32), otpTtl=5*60000, resendDelay=60000;
 const challenges=new Map(), latestChallenge=new Map(), otpLimits=new Map();
 const sessions=new Map(), failures=new Map();let totalAttempts=[];const ttl=8*60*60*1000;
-async function session(req){const match=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(cookieName+'='));const token=match?.slice(cookieName.length+1);const info=sessions.get(token);if(!info||info.expires<Date.now()||!(await store.user(info.id))?.active||!sessions.has(token)){if(token)sessions.delete(token);return null;}return token;}
+async function session(req){const token=cookieValue(req,cookieName);if(!/^[a-f0-9]{64}$/.test(token))return null;const info=await stagingAuth.get(token);if(!info||!(await store.user(info.account_id))?.active)return null;return token;}
 function cookie(token,maxAge,name=cookieName){return `${name}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${insecure?'':'; Secure'}`;}
 function cookieValue(req,name){return (req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(name+'='))?.slice(name.length+1)||'';}
 function otpDigest(token,code){return crypto.createHmac('sha256',otpSecret).update(token+':'+code).digest();}
@@ -68,7 +69,7 @@ function loginPage(req,res,code=200,msg='',mode='password'){
  const registration=otpEnabled?'<a href="/register">Create an account</a>':'<span>Create an account — email setup pending</span>';
  send(req,res,code,login.replace('{{METHODS}}',tabs).replace('{{MESSAGE}}',notice).replace('{{FORM}}',form).replace('{{REGISTER}}',registration));
 }
-async function startSession(req,res,id){if(!(await store.user(id))?.active)return loginPage(req,res,401,'Account unavailable.');const previous=await session(req);if(previous)sessions.delete(previous);if(sessions.size>=5000)return loginPage(req,res,503,'Too many active sessions. Try again later.');clearChallenge(req);const token=crypto.randomBytes(32).toString('hex');sessions.set(token,{id,expires:Date.now()+ttl});await store.login(id);res.setHeader('Set-Cookie',[cookie(token,ttl/1000),cookie('',0,otpCookie)]);return redirect(res,'/dashboard');}
+async function startSession(req,res,id){if(!(await store.user(id))?.active)return loginPage(req,res,401,'Account unavailable.');const previous=await session(req);if(previous)await stagingAuth.remove(previous);const token=crypto.randomBytes(32).toString('hex');await store.login(id);await stagingAuth.create(token,id,Date.now()+ttl);res.setHeader('Set-Cookie',[cookie(token,ttl/1000),cookie('',0,otpCookie)]);return redirect(res,'/dashboard');}
 function originOK(req){return origins.has(req.headers.origin)&&req.headers['sec-fetch-site']!=='cross-site';}
 async function body(req){if(!(req.headers['content-type']||'').startsWith('application/x-www-form-urlencoded'))throw Error('format');let size=0,chunks=[];for await(const chunk of req){size+=chunk.length;if(size>4096)throw Error('size');chunks.push(chunk);}return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));}
 const regCookie=insecure?'datalab_local_registration':'__Host-datalab_registration';
@@ -123,16 +124,15 @@ const server=http.createServer(async(req,res)=>{
  if(get&&pathname==='/data-cleaning'){const account=await accountFor(req);if(!account)return redirect(res,'/login');const q=new URL(req.url,'http://localhost').searchParams;if(!q.has('new')&&!q.has('workspace'))return redirect(res,'/dashboard');return send(req,res,200,personalPage(workspace,account));}
  if(req.method==='POST'&&pathname==='/login'){
   if(!originOK(req))return loginPage(req,res,403,'Request not allowed. Open the login page directly.');
-  sweep();const ip=req.socket.remoteAddress||'unknown';let f=failures.get(ip)||{count:0,until:Date.now()+15*60000};
-  if(f.count>=10||totalAttempts.length>=100){res.setHeader('Retry-After','900');return loginPage(req,res,429,'Too many attempts. Try again in 15 minutes.');}
-  f.count++;failures.set(ip,f);totalAttempts.push(Date.now());
+  if(!await stagingAuth.limit('global',100)){res.setHeader('Retry-After','900');return loginPage(req,res,429,'Too many attempts. Try again in 15 minutes.');}
   let fields;try{fields=await body(req);}catch{return loginPage(req,res,400,'Invalid login request.');}
   const name=(fields.get('username')||'').trim().toLowerCase(),pass=fields.get('password')||'';
   if(name.length>254||pass.length>256)return loginPage(req,res,401,'Incorrect username or password.');
+  if(!await stagingAuth.limit('account:'+crypto.createHash('sha256').update(name).digest('hex'),10)){res.setHeader('Retry-After','900');return loginPage(req,res,429,'Too many attempts. Try again in 15 minutes.');}
   const u=await store.user(name), ownHash=name===username?hash:u?.password_hash;
   const hp=(ownHash||hash).split(':');const actual=await new Promise((resolve,reject)=>crypto.scrypt(pass,Buffer.from(hp[1],'hex'),64,(err,key)=>err?reject(err):resolve(key)));
   if(!ownHash||!u?.active||!crypto.timingSafeEqual(actual,Buffer.from(hp[2],'hex')))return loginPage(req,res,401,'Incorrect username or password.');
-  failures.delete(ip);return await startSession(req,res,name);
+  return await startSession(req,res,name);
  }
  if(req.method==='POST'&&pathname==='/otp/request'){
   if(!otpEnabled)return send(req,res,404,'Not found','text/plain; charset=utf-8');
@@ -178,7 +178,7 @@ const server=http.createServer(async(req,res)=>{
   }
   removeChallenge(token);return await startSession(req,res,c.email);
  }
- if(req.method==='POST'&&pathname==='/logout'){if(!originOK(req))return send(req,res,403,'Request not allowed.','text/plain; charset=utf-8');const token=await session(req);if(token)sessions.delete(token);clearChallenge(req);clearRegistration(cookieValue(req,regCookie));res.setHeader('Set-Cookie',[cookie('',0),cookie('',0,otpCookie),cookie('',0,regCookie)]);return redirect(res,'/login');}
+ if(req.method==='POST'&&pathname==='/logout'){if(!originOK(req))return send(req,res,403,'Request not allowed.','text/plain; charset=utf-8');const token=await session(req);if(token)await stagingAuth.remove(token);clearChallenge(req);clearRegistration(cookieValue(req,regCookie));res.setHeader('Set-Cookie',[cookie('',0),cookie('',0,otpCookie),cookie('',0,regCookie)]);return redirect(res,'/login');}
  return send(req,res,404,'Not found','text/plain; charset=utf-8');
  }catch(err){console.error('Request failed:',err.name);if(!res.headersSent)send(req,res,500,'Unable to process request.','text/plain; charset=utf-8');else res.end();}
 });
