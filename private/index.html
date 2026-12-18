@@ -2490,18 +2490,18 @@ body.dp-technician-only #resetBtn{white-space:normal}body.dp-technician-only .to
             <small>Correct linked records</small>
           </button>
           </div>
-          <p class="dp-flow-helper" id="dpFlowHelper" aria-live="polite">Start by uploading a CSV or Excel file. Your data stays in your browser.</p>
+          <p class="dp-flow-helper" id="dpFlowHelper" aria-live="polite">Start by uploading a CSV file. Your data stays in your browser.</p>
         </div>
         <div class="dp-gate-card">
           <div class="dp-gate-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div>
-          <h2 id="dpModeUploadTitle">Upload your data</h2><p id="dpModeUploadCopy">Choose a CSV or Excel file to get started.</p>
-          <div class="dp-gate-drop" id="dpLandingDrop" role="button" tabindex="0" aria-label="Choose or drop a CSV or Excel file">
+          <h2 id="dpModeUploadTitle">Upload your data</h2><p id="dpModeUploadCopy">Choose a CSV file to get started.</p>
+          <div class="dp-gate-drop" id="dpLandingDrop" role="button" tabindex="0" aria-label="Choose or drop a CSV file">
             <span class="dp-gate-cloud" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M22.3 21.4h1.2a5.2 5.2 0 0 0 .3-10.4 9.7 9.7 0 0 0-18.7 1.8 4.6 4.6 0 0 0 1.1 8.6h2"/><path d="M14 24V11m0 0-4.4 4.4M14 11l4.4 4.4"/></svg></span>
             <strong>Drag and drop your file here</strong><small>or</small>
             <button id="dpLandingChoose" type="button" class="dp-gate-choose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/></svg> Choose file</button>
           </div>
         </div>
-        <div class="dp-gate-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-5"/></svg> CSV, XLSX, or XLS · Files are processed in your browser · No automatic merging</div>
+        <div class="dp-gate-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-5"/></svg> CSV, TSV · Files are processed in your browser · No automatic merging</div>
       </section>
       <section class="section-view" id="homeView" aria-labelledby="homeTitle">
         <div class="home-intro">
@@ -2515,14 +2515,14 @@ body.dp-technician-only #resetBtn{white-space:normal}body.dp-technician-only .to
             <button class="home-clear-workspace" id="homeClearBtn" type="button" hidden aria-label="Clear workspace and reset all record counts to zero">↺ Clear workspace</button>
           </div>
         </div>
-        <div class="home-drop" id="homeDropZone" tabindex="0" role="button" aria-label="Upload a CSV or Excel dataset by clicking or dropping a file">
+        <div class="home-drop" id="homeDropZone" tabindex="0" role="button" aria-label="Upload a CSV dataset by clicking or dropping a file">
           <span class="home-drop-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
-          <span class="home-drop-message"><strong>Start with your data</strong><span>Drop a CSV or Excel file here, or choose a file to analyze.</span><small>CSV, XLSX, XLS · No automatic merging or deletion</small></span>
+          <span class="home-drop-message"><strong>Start with your data</strong><span>Drop a CSV file here, or choose a file to analyze.</span><small>CSV, TSV · No automatic merging or deletion</small></span>
           <span class="home-drop-buttons"><button class="home-main-btn" type="button" id="homeUploadBtn">Choose file <span aria-hidden="true">↗</span></button><button class="home-soft-btn" type="button" id="homeSampleBtn">Try sample</button></span>
         </div>
         
 <div class="dp-guide" id="dpGuide" aria-label="Your next step">
-  <div class="dp-guide-copy"><small>YOUR NEXT STEP</small><strong id="dpGuideTitle">1. Add your customer list</strong><span id="dpGuideText">Upload a CSV or Excel file. Or choose Try sample to practice.</span></div>
+  <div class="dp-guide-copy"><small>YOUR NEXT STEP</small><strong id="dpGuideTitle">1. Add your customer list</strong><span id="dpGuideText">Upload a CSV file. Or choose Try sample to practice.</span></div>
   <div class="dp-guide-actions"><button class="dp-guide-main" type="button" id="dpGuideMain">Choose a file →</button><button class="dp-guide-help" type="button" data-open-dp-help>How it works?</button></div>
   <div class="dp-guide-steps" role="group" aria-label="Three simple steps">
     <button class="dp-guide-step is-current" type="button" data-dp-guide="upload">1 · Add your file</button>
@@ -2560,7 +2560,7 @@ body.dp-technician-only #resetBtn{white-space:normal}body.dp-technician-only .to
  <div class="dp-productivity-cards">
   <div class="dp-productivity-card dp-scanned-overview"><span>Records scanned</span><strong id="dpScannedCount">—</strong><small>Rows checked automatically</small>
     <div class="dp-scanned-breakdown" aria-label="Record status breakdown">
-      <button type="button" class="dp-scan-mini dp-scan-clean" id="dpScannedCleanBtn" title="Open records without match flags; these records may still have missing information"><span>Clean records</span><strong id="dpScannedClean">0</strong><span class="dp-mini-arrow" aria-hidden="true">↗</span></button>
+      <button type="button" class="dp-scan-mini dp-scan-clean" id="dpScannedCleanBtn" title="Open records without match flags; these records may still have missing information"><span>No match flags</span><strong id="dpScannedClean">0</strong><span class="dp-mini-arrow" aria-hidden="true">↗</span></button>
       <button type="button" class="dp-scan-mini dp-scan-review" id="dpScannedReviewBtn" title="Open records with possible matches or review flags"><span>Records to review</span><strong id="dpScannedReview">0</strong><span class="dp-mini-arrow" aria-hidden="true">↗</span></button>
       <button type="button" class="dp-scan-mini dp-scan-missing" id="dpScannedMissingBtn" title="Open records with missing, invalid, or outdated details"><span>Missing details</span><strong id="dpScannedMissing">0</strong><span class="dp-mini-arrow" aria-hidden="true">↗</span></button>
     </div><small class="dp-mini-note">Groups can overlap. Clean means no match flags, not independently verified.</small>
@@ -2574,7 +2574,7 @@ body.dp-technician-only #resetBtn{white-space:normal}body.dp-technician-only .to
 <details class="dp-quality-breakdown" hidden aria-hidden="true"><summary>View record status breakdown <span class="dp-quality-preview" id="dpQualityPreview">Clean · Needs review · Missing details</span><span class="dp-breakdown-caret" aria-hidden="true">⌄</span></summary>
         <div class="kpis">
           <div class="kpi clickable-kpi" id="kpiTotalCard" role="button" tabindex="0" aria-label="View all records"><div class="kpi-top">Total records <span class="kpi-icon">▤</span></div><div class="kpi-value" id="kpiRecords">0</div><div class="kpi-note" id="kpiRecordsNote">Record entries in your file</div></div>
-          <div class="kpi clickable-kpi" id="kpiCleanCard" role="button" tabindex="0" aria-label="View clean records"><div class="kpi-top">Clean records <span class="kpi-icon">◌</span></div><div class="kpi-value" id="kpiComplete">0</div><div class="kpi-note" id="kpiCompleteNote">Records with no match flags · click to view</div></div>
+          <div class="kpi clickable-kpi" id="kpiCleanCard" role="button" tabindex="0" aria-label="View records with no match flags"><div class="kpi-top">No match flags <span class="kpi-icon">◌</span></div><div class="kpi-value" id="kpiComplete">0</div><div class="kpi-note" id="kpiCompleteNote">Records with no match flags · click to view</div></div>
           <div class="kpi clickable-kpi" id="kpiReviewCard" role="button" tabindex="0" aria-label="Review records that may be related"><div class="kpi-top">Records to review <span class="kpi-icon">⧉</span></div><div class="kpi-value" id="kpiDuplicates">0</div><div class="kpi-note warn" id="kpiDuplicatesNote">Possible matches to check</div></div>
           <div class="kpi clickable-kpi" id="kpiMissingCard" role="button" tabindex="0" aria-label="View data quality checks"><div class="kpi-top">Missing details <span class="kpi-icon">!</span></div><div class="kpi-value" id="kpiMissing">0</div><div class="kpi-note warn" id="kpiMissingNote">Blank details to check</div></div>
         </div>
@@ -2594,10 +2594,10 @@ body.dp-technician-only #resetBtn{white-space:normal}body.dp-technician-only .to
             <button class="btn guide-help-btn" id="showColorGuideBtn" type="button">How do the colors work?</button>
           </div>
           <div class="guide-steps">
-            <article class="guide-step drop-target" id="guideStepOne" tabindex="0" aria-label="Upload records: drop a CSV or Excel file here, or use Upload my file">
+            <article class="guide-step drop-target" id="guideStepOne" tabindex="0" aria-label="Upload records: drop a CSV file here, or use Upload my file">
               <div class="guide-step-head"><span class="step-number">1</span><span class="step-state" id="stepLoadedBadge">No file loaded</span></div>
-              <h3>Bring in your records</h3><p>Drag a CSV or Excel file here, or browse your computer.</p>
-              <input type="file" id="fileInput" class="hidden" accept=".csv,.tsv,.txt,.xlsx,.xls"/>
+              <h3>Bring in your records</h3><p>Drag a CSV file here, or browse your computer.</p>
+              <input type="file" id="fileInput" class="hidden" accept=".csv,.tsv,.txt"/>
               <div class="guide-buttons"><button class="btn primary" id="chooseFileBtn" type="button">Upload my file</button><button class="btn" id="loadDemoBtn" type="button">Try sample data</button></div>
             </article>
             <article class="guide-step" id="guideStepTwo">
@@ -2608,7 +2608,7 @@ body.dp-technician-only #resetBtn{white-space:normal}body.dp-technician-only .to
             <article class="guide-step" id="guideStepThree">
               <div class="guide-step-head"><span class="step-number">3</span><span class="step-state success" id="stepCleanBadge">Ready to export</span></div>
               <h3>Separate and download</h3><p>Keep clean and flagged records separate. Export changes and reviewer decisions.</p>
-              <div class="guide-buttons"><button class="btn guide-action" id="stepCleanBtn" type="button">View clean records</button><button class="btn primary" id="stepExportBtn" type="button">Download report</button></div>
+              <div class="guide-buttons"><button class="btn guide-action" id="stepCleanBtn" type="button">View records with no match flags</button><button class="btn primary" id="stepExportBtn" type="button">Download report</button></div>
             </article>
           </div>
           <details class="color-guide" id="matchColorGuide">
@@ -2622,7 +2622,7 @@ body.dp-technician-only #resetBtn{white-space:normal}body.dp-technician-only .to
               <div class="color-guide-item"><span class="color-swatch purple"></span><div><b>Purple · Same name, address, and service</b><p>This may be a repeated record. Compare dates, notes, and account details.</p></div></div>
               <div class="color-guide-item"><span class="color-swatch teal"></span><div><b>Teal · Same contact or name across services/properties</b><p>Check whether this is a valid multi-property customer or a separate person.</p></div></div>
             </div>
-            <div class="guide-reminder"><strong>Good to know:</strong> A repeated address alone is not proof of a duplicate. Infinity DataLab also checks customer/property IDs, repeated record IDs across source systems, similar names or addresses, and recent requests with similar complaint details. Open a record to see every reason. Clean Records means no match-rule flags; missing details may still need attention.</div>
+            <div class="guide-reminder"><strong>Good to know:</strong> A repeated address alone is not proof of a duplicate. Infinity DataLab also checks customer/property IDs, repeated record IDs across source systems, similar names or addresses, and recent requests with similar complaint details. Open a record to see every reason. No Match Flags means no match-rule flags; missing details may still need attention.</div>
           </details>
         </section>
         </details>
@@ -2630,10 +2630,10 @@ body.dp-technician-only #resetBtn{white-space:normal}body.dp-technician-only .to
           <summary><span class="disclosure-symbol">▦</span><span><strong>Insights &amp; assistance</strong><small>Explore patterns, data quality, and quick questions</small></span><span class="disclosure-caret">⌄</span></summary>
           <div class="insights-grid"><div class="insights-main"><div class="card"><div class="card-head"><div><div class="card-title">Common values</div><div class="card-subtitle">See which values appear most often</div></div><select aria-label="Choose chart column" class="small-select" id="chartColumnSelect"></select></div><div class="card-body"><div class="chart-area" id="distributionChart"></div><div class="chart-footer"><span><i class="legend-dot"></i>Record count</span><span id="chartCaption">Most common values in selected column</span></div></div></div></div><div class="insights-side"><div class="card"><div class="card-head"><div><div class="card-title">Data check</div><div class="card-subtitle">A quick look at what needs attention</div></div><button class="btn" id="qualityViewBtn">Details ↗</button></div><div class="card-body"><div class="quality-score"><div class="ring" id="qualityRing" style="--score:84%"><span id="qualityRingText">84%</span></div><div class="quality-copy"><strong id="qualityLabel">Good start, a few gaps</strong><p id="qualityDesc">Review incomplete fields and possible duplicate records before reporting.</p></div></div><div class="quality-list" id="qualitySummary"></div></div></div><div class="card chat-card"><div class="card-head"><div><div class="card-title">Ask a question</div><div class="card-subtitle">Type a question in everyday words</div></div><span class="chat-head-badge">HELP WITH THIS FILE</span></div><div class="chat-messages" id="chatMessages"><div class="message"><div class="msg-avatar">✦</div><div class="bubble">Hi! I can help you check this file. Try <strong>“Show records with missing emails”</strong> or <strong>“Find possible matches.”</strong></div></div></div><div class="suggestions"><button class="suggestion" data-query="Summarize this dataset">Summarize records</button><button class="suggestion" data-query="Show possible duplicates">Find possible matches</button><button class="suggestion" data-query="Which columns have missing values?">Missing details</button></div><form class="chat-input-row" id="chatForm"><input autocomplete="off" class="chat-input" id="chatInput" placeholder="Ask a question about your records…"/><button aria-label="Ask" class="send-btn" title="Ask">➤</button></form><div class="chat-foot">This helper uses simple checks on this file. It is not connected to ChatGPT and does not send your data to an AI service.</div></div></div></div>
         </details>
-        <div class="footer-note">Infinity DataLab · Review suggested matches before changing a customer record. Clean Records means no match flags were found; missing details may still need attention.</div>
+        <div class="footer-note">Infinity DataLab · Review suggested matches before changing a customer record. No Match Flags means no match flags were found; missing details may still need attention.</div>
       </section>
       <section class="section-view" id="dataView">
-        <div class="page-heading"><div><div class="eyebrow">BROWSE & REVIEW</div><h1>Review records</h1><p>Review one record at a time, verify details, and move through your data at your own pace.</p></div><div class="header-actions"><button class="btn" id="tableCleanBtn">✦ Clean formatting</button><button class="btn" id="tableRemoveExactBtn">Remove identical rows</button><label class="csv-notes-control" title="Short audit flags (max 100 characters) and notes (max 155 characters) in CSV exports. Full detail preserves original evidence.">CSV notes <select class="csv-notes-select" aria-label="CSV audit note detail"><option value="concise" selected>Short (recommended)</option><option value="full">Full detail</option></select></label><button class="btn" id="tableExportBtn">↓ Export CSV</button><button class="btn" id="leadsResultsBtn">↗ Clean data & changes</button><button class="btn primary" id="exportWorkbookBtn">↧ Excel workbook</button></div></div>
+        <div class="page-heading"><div><div class="eyebrow">BROWSE & REVIEW</div><h1>Review records</h1><p>Review one record at a time, verify details, and move through your data at your own pace.</p></div><div class="header-actions"><button class="btn" id="tableCleanBtn">✦ Clean formatting</button><button class="btn" id="tableRemoveExactBtn">Remove identical rows</button><label class="csv-notes-control" title="Short audit flags (max 100 characters) and notes (max 155 characters) in CSV exports. Full detail preserves original evidence.">CSV notes <select class="csv-notes-select" aria-label="CSV audit note detail"><option value="concise" selected>Short (recommended)</option><option value="full">Full detail</option></select></label><button class="btn" id="tableExportBtn">↓ Export CSV</button><button class="btn" id="leadsResultsBtn">↗ Clean data & changes</button><button class="btn primary" id="exportWorkbookBtn">↧ Excel audit report</button></div></div>
         <div class="notice"><strong>Note</strong><span>The app checks combinations of names, addresses, services, phone/email, customer/property IDs, source systems, and recent service complaints. Both records receive every matching reason and a note. A shared address alone is not proof of a duplicate.</span></div>
 <div class="card table-card"><div class="card-head"><div><div class="card-title" id="dataSheetTitle">All records</div><div class="card-subtitle" id="tableCountLabel">Select any row to compare possible matches and record a review decision</div></div><div class="table-toolbar"><input class="search" id="tableSearch" type="search" aria-label="Search current record list" placeholder="Search name, phone, address…" autocomplete="off"/><select class="small-select" id="tableColumnFilter"><option value="">All columns</option></select></div>
           <div class="dp-view-toolbar"><span class="dp-view-caption">Choose how you want to see the records:</span><div class="dp-view-switch" role="group" aria-label="Record display">
@@ -2647,17 +2647,17 @@ body.dp-technician-only #resetBtn{white-space:normal}body.dp-technician-only .to
             <span class="sheet-tab-icon review-icon" aria-hidden="true">⚑</span><span class="sheet-tab-copy"><span class="sheet-tab-title" data-short="Review">Needs review</span><span class="sheet-tab-desc">Possible matches to check</span></span><span class="sheet-count" id="sheetReviewCount">0</span><span class="tab-selected-label">Selected</span>
           </button>
           <button class="sheet-tab clean" id="sheetTabClean" data-sheet="clean" role="tab" aria-selected="false" aria-controls="fullTable" tabindex="-1">
-            <span class="sheet-tab-icon clean-icon" aria-hidden="true">✓</span><span class="sheet-tab-copy"><span class="sheet-tab-title" data-short="Clean">Clean records</span><span class="sheet-tab-desc">No match flags, may be incomplete</span></span><span class="sheet-count" id="sheetCleanCount">0</span><span class="tab-selected-label">Selected</span>
+            <span class="sheet-tab-icon clean-icon" aria-hidden="true">✓</span><span class="sheet-tab-copy"><span class="sheet-tab-title" data-short="Clean">No match flags</span><span class="sheet-tab-desc">No match flags, may be incomplete</span></span><span class="sheet-count" id="sheetCleanCount">0</span><span class="tab-selected-label">Selected</span>
           </button>
           <button class="sheet-tab completeness" id="sheetTabCompleteness" data-sheet="completeness" role="tab" aria-selected="false" aria-controls="fullTable" tabindex="-1">
             <span class="sheet-tab-icon" aria-hidden="true">!</span><span class="sheet-tab-copy"><span class="sheet-tab-title" data-short="Missing">Data completeness</span><span class="sheet-tab-desc">Missing and invalid details</span></span><span class="sheet-count" id="sheetCompletenessCount">0</span><span class="tab-selected-label">Selected</span>
           </button>
         </div>
-        <div class="sheet-help" id="sheetHelp" aria-live="polite">Choose a tab to filter your record list. Clean records have no match flags, but may still contain missing details.</div>
+        <div class="sheet-help" id="sheetHelp" aria-live="polite">Choose a tab to filter your record list. No match flags have no match flags, but may still contain missing details.</div>
         <div class="sheet-insight" aria-live="polite"><div class="sheet-progress-track" aria-label="Share of flagged and unflagged records"><span class="sheet-progress-review" id="sheetProgressReview"></span><span class="sheet-progress-clean" id="sheetProgressClean"></span></div><div class="sheet-insight-caption"><span id="sheetInsightLabel">Upload data to see your review summary.</span><span class="sheet-insight-total" id="sheetInsightTotal">0 records</span></div></div><div class="sheet-quick-actions" id="sheetQuickActions" aria-label="Quick actions for the selected record list" aria-live="polite"><span class="sheet-quick-label">Quick actions</span><span class="sheet-quick-empty">Load your records to see shortcuts.</span></div></div>
         <div class="filter-access-row"><span>Need a closer look?</span><button class="btn advanced-toggle" id="advancedFiltersToggle" type="button" aria-expanded="false" aria-controls="tabFilterRow">Filters <span id="advancedChevron" aria-hidden="true">⌄</span></button></div>
         <div class="tab-actionbar is-condensed" id="tabActionbar">
-          <div class="tab-actionbar-top"><div class="tab-actionbar-title"><strong id="tabActionTitle">Make this list your own</strong><span id="tabActionHint">Filter the records shown below, or jump straight to the next record to review.</span></div><div class="tab-action-buttons"><button class="btn" id="reviewNextBtn" type="button">Review next <span aria-hidden="true">→</span></button><button class="btn primary" id="markVisibleReviewedBtn" type="button">✓ Mark visible checked</button></div></div>
+          <div class="tab-actionbar-top"><div class="tab-actionbar-title"><strong id="tabActionTitle">Make this list your own</strong><span id="tabActionHint">Filter the records shown below, or jump straight to the next record to review.</span></div><div class="tab-action-buttons"><button class="btn" id="reviewNextBtn" type="button">Review next <span aria-hidden="true">→</span></button><button class="btn primary" id="markVisibleReviewedBtn" type="button">✓ Check eligible filtered records</button></div></div>
           <div class="tab-filter-row" id="tabFilterRow"><label class="tab-filter-field"><span>Match type</span><select class="small-select" id="matchTypeFilter"><option value="all">All match types</option><option value="address">Same address</option><option value="contact">Same phone or email</option><option value="service">Service matches</option><option value="property">Possible multiple properties</option><option value="repeat">Possible repeated record</option><option value="ids">IDs or source-system matches</option><option value="fuzzy">Similar spelling or address</option><option value="date">◷ Date-based alerts</option><option value="quality">Data quality issues</option><option value="missing">Missing details</option><option value="custom">Custom rules</option></select></label><label class="tab-filter-field" id="qualityFilterGroup" style="display:none"><span>Completeness issue</span><select class="small-select" id="qualityFilter"><option value="all">All warnings</option><option value="contact">Missing / invalid contact</option><option value="address">Missing / incomplete address</option><option value="name">Missing / incomplete name</option><option value="service">Service / pest concern</option><option value="conflict">Invalid or conflicting</option><option value="unverifiable">Insufficient to verify</option><option value="outdated">Marked outdated</option></select></label><label class="tab-filter-field"><span>Review progress</span><select class="small-select" id="reviewStatusFilter"><option value="all">All records</option><option value="unchecked">Not checked yet</option><option value="checked">Already checked</option></select></label><button class="btn tab-reset-btn" id="clearTabFiltersBtn" type="button">Clear filters</button></div>
           <div class="tab-live-status" id="tabLiveStatus" aria-live="polite">Showing all records. Choose a tab or filter to narrow the list.</div>
         </div>
@@ -3073,26 +3073,16 @@ async function importFileWithProgress(f){
  try{
   await processingPaint();
   const ext=f.name.split('.').pop().toLowerCase();let matrix,name=f.name;
-  if(ext==='xlsx'||ext==='xls'){
-   if(!window.XLSX){
-    updateDataProcessing('read','Preparing Excel import','Loading the spreadsheet reader. An internet connection may be required.');
-    await loadSheetJS();
-   }
-   if(!window.XLSX)throw new Error('Excel support could not load. Save the sheet as CSV and upload it again.');
-   const buffer=await f.arrayBuffer();
-   if(token!==processingGeneration)return;
-   updateDataProcessing('prepare','Preparing spreadsheet rows','Reading the first worksheet and checking the column headers.');
-   await processingPaint();
-   const wb=XLSX.read(buffer,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]];
-   matrix=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});name=f.name+' · '+wb.SheetNames[0];
-  }else{
-   const text=await f.text();
-   if(token!==processingGeneration)return;
-   updateDataProcessing('prepare','Preparing CSV rows','Checking columns and organizing the imported records.');
-   await processingPaint();
-   const delimiter=detectCSVDelimiter(text,ext);
-   matrix=parseCSV(text,delimiter);
-  }
+  if(!['csv','tsv','txt'].includes(ext))throw Error('Excel import is temporarily disabled for security. Save as CSV and retry.');
+  if(f.size>DP_FILE_LIMIT)throw Error('File exceeds 2 MB. Split the dataset.');
+  const text=await f.text();
+  if(token!==processingGeneration)return;
+  updateDataProcessing('prepare','Preparing CSV rows','Checking columns and organizing the imported records.');
+  await processingPaint();
+  if(token!==processingGeneration)return;
+  matrix=parseCSV(text,detectCSVDelimiter(text,ext));
+  dpValidateMatrix(matrix);(matrix[0]||[]).forEach(dpSafeHeader);
+  dpReportDatasetScope=await dpDatasetSignature(text);
   if(token!==processingGeneration)return;
   if(technicianOnly){
    updateDataProcessing('audit',reportingMode==='sales'?'Preparing sales report':'Preparing appointments report','Organizing reporting records without running a customer audit.');
@@ -3176,7 +3166,7 @@ function dpUndoLastEdit(index){
  for(const item of entry.fields){
   if(item.before!==item.after){
    trackFieldChange(row,item.field,item.after,item.before,'manual undo',entry.reviewer||'',`Reverted saved update (${entry.at}). Original reason: ${entry.note}`);
-   row[item.field]=item.before;
+   row[item.field]=scrubSensitivePaymentValue(item.field,item.before);
    const previous=verificationRecord(row,item.field);
    if(previous){const event={...previous,previousStatus:previous.status,status:'needs_confirmation',note:'A saved value was reverted; verify this field again.',at:new Date().toISOString()};verificationHistory.push(event);verificationState.set(verificationKey(row,item.field),event)}
   }
@@ -3240,15 +3230,19 @@ function dateColumnMap(){
 function parseAuditDate(raw){
  if(isMissingValue(raw))return null;
  const v=String(raw).trim();if(!v)return null;
- // Sheet exports sometimes encode dates as Excel serial-day values.
- if(/^\d{5}(?:\.\d+)?$/.test(v)){const n=Number(v);if(n>=20000&&n<85000){const ms=Math.round((n-25569)*86400000);return Number.isFinite(ms)?ms:null;}}
- // Interpret slash dates in US order unless day >12, in which case the date is unambiguous.
- const m=v.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?:\s+(.+))?$/);
- if(m){let a=+m[1],b=+m[2],year=+m[3],month=a,day=b;if(a>12&&b<=12){month=b;day=a;}if(month<1||month>12||day<1||day>31)return null;const date=new Date(Date.UTC(year,month-1,day));if(date.getUTCMonth()!==month-1||date.getUTCDate()!==day)return null;return date.getTime();}
- // ISO dates must be calendar-valid; Date.parse can silently normalize Feb 30 to Mar 2.
- const iso=v.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s].*)?$/);
- if(iso){const year=Number(iso[1]),month=Number(iso[2]),day=Number(iso[3]);if(year<100||month<1||month>12||day<1||day>31)return null;const check=new Date(Date.UTC(year,month-1,day));if(check.getUTCFullYear()!==year||check.getUTCMonth()!==month-1||check.getUTCDate()!==day)return null;}
- const d=Date.parse(v);return Number.isFinite(d)?d:null;
+ if(/^\d{5}(?:\.\d+)?$/.test(v)){const n=Number(v);if(n>=20000&&n<85000)return Math.round((n-25569)*86400000);}
+ let y,m,d,tail='';const slash=v.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?:\s+(.+))?$/),iso=v.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T\s](.+))?$/);
+ if(slash){m=+slash[1];d=+slash[2];y=+slash[3];tail=slash[4]||'';if(m>12&&d<=12)[m,d]=[d,m];}
+ else if(iso){y=+iso[1];m=+iso[2];d=+iso[3];tail=iso[4]||'';}else return null;
+ const midnight=new Date(Date.UTC(y,m-1,d));if(y<100||m<1||m>12||d<1||midnight.getUTCFullYear()!==y||midnight.getUTCMonth()!==m-1||midnight.getUTCDate()!==d)return null;
+ if(!tail)return midnight.getTime();
+ const time=tail.match(/^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?\s*(AM|PM)?\s*(Z|UTC|[+-]\d{2}:?\d{2})?$/i);
+ if(!time)return null;
+ let hour=+time[1],minute=+time[2],second=+(time[3]||0),ms=+(time[4]||'').padEnd(3,'0'),meridiem=time[5]?.toUpperCase(),zone=(time[6]||'Z').toUpperCase();
+ if(minute>59||second>59||(meridiem?(hour<1||hour>12):hour>23))return null;
+ if(meridiem)hour=hour%12+(meridiem==='PM'?12:0);
+ let offset=0;if(zone!=='Z'&&zone!=='UTC'){const digits=zone.slice(1).replace(':',''),h=+digits.slice(0,2),min=+digits.slice(2);if(h>23||min>59)return null;offset=(zone[0]==='-'?-1:1)*(h*60+min)*60000;}
+ return midnight.getTime()+hour*3600000+minute*60000+second*1000+ms-offset;
 }
 function dateText(ms){return Number.isFinite(ms)?new Date(ms).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'Not provided';}
 function rowDates(row,columns=dateColumnMap()){
@@ -3394,22 +3388,23 @@ function dpRuleConditionMatches(condition,left,right){
  const ma=dpRuleMissing(field,va),mb=dpRuleMissing(field,vb),ia=!ma&&!dpRuleValid(field,va),ib=!mb&&!dpRuleValid(field,vb);
  switch(operation){case 'same':case 'exact_same':return !!(a&&b&&a===b);case 'different':case 'exact_different':return !!(a&&b&&a!==b);case 'one_missing':return ma!==mb;case 'either_missing':return ma||mb;case 'both_missing':return ma&&mb;case 'both_present':return !ma&&!mb;case 'either_invalid':return ia||ib;case 'one_invalid':return ia!==ib;case 'both_valid':return dpRuleValid(field,va)&&dpRuleValid(field,vb);default:return false;}
 }
-function dpCustomRulePairs(rule,add,limits=[]){
+function dpCustomRulePairs(rule,add,limits=[],budget=30000){
  if(!rule.enabled||!dpRuleAvailable(rule))return;
  const buckets=new Map();
  rows.forEach((row,index)=>{const value=val(row,rule.fieldA);const key=rule.anchorMode==='exact'?dpRuleExact(value,rule.fieldA):dpRuleNormalized(rule.fieldA,value);if(!key)return;let set=buckets.get(key);if(!set){set=[];buckets.set(key,set)}set.push(index)});
- let matched=0,examined=0;const cap=50000,candidateCap=1000000;
+ let matched=0,examined=0;const cap=10000,candidateCap=budget;
  const limited=reason=>{limits.push({id:rule.id,title:rule.title,matched,examined,reason});};
  const description=dpRuleDescription(rule);
  for(const indexes of buckets.values())for(let a=0;a<indexes.length;a++)for(let b=a+1;b<indexes.length;b++){
-  if(++examined>candidateCap){limited("comparison limit");return;}
+  if(++examined>candidateCap){limited("comparison limit");return examined;}
   const i=indexes[a],j=indexes[b];
   const checks=rule.conditions;
   if(checks.length&&!(rule.join==='any'?checks.some(c=>dpRuleConditionMatches(c,rows[i],rows[j])):checks.every(c=>dpRuleConditionMatches(c,rows[i],rows[j]))))continue;
-  if(matched>=cap){limited('match limit');return;}
+  if(matched>=cap){limited('match limit');return examined;}
   add(i,j,'custom-'+rule.id,rule.title,rule.priority==='high'?'red':rule.priority==='related'?'teal':'amber','Custom rule: '+description+'. Compare both source records. This is a possible relationship, not proof of duplication.',rule.priority);
   matched++;
  }
+ return examined;
 }
 
 function buildAuditAnalysis(ruleSettings=auditRuleConfig){
@@ -3499,7 +3494,12 @@ function buildAuditAnalysis(ruleSettings=auditRuleConfig){
    if(a.name&&a.service)groupBy('name-service:'+JSON.stringify([a.name,a.service]),a.i);
    a.ids.forEach(x=>groupBy('id:'+x.category+':'+x.value,a.i));
  });
- const candidatePairs=new Set();for(const group of groups.values())for(let x=0;x<group.length;x++)for(let y=x+1;y<group.length;y++)candidatePairs.add(`${Math.min(group[x],group[y])}|${Math.max(group[x],group[y])}`);
+ const customLimits=[],candidatePairs=new Set();let examinations=0,truncated=false;
+ candidateLoop: for(const group of groups.values())for(let x=0;x<group.length;x++)for(let y=x+1;y<group.length;y++){
+   if(++examinations>30000||candidatePairs.size>=10000){truncated=true;break candidateLoop;}
+   candidatePairs.add(`${Math.min(group[x],group[y])}|${Math.max(group[x],group[y])}`);
+ }
+ if(truncated)customLimits.push({id:'builtin-cap',title:'Built-in matching',matched:candidatePairs.size,reason:'comparison limit'});
  for(const pairKey of candidatePairs){
    const [i,j]=pairKey.split('|').map(Number),a=items[i],b=items[j],rulesBefore=pairRuleSeen.size;
    const sameName=same(a.name,b.name),differentName=different(a.name,b.name),nameSim=nameSimilarity(a,b);
@@ -3602,13 +3602,22 @@ if((samePhone||sameEmail)&&differentService&&anyMissingAddress&&sameName)
    if(sameAddress&&(sameService||serviceSim)&&withinDays(a.date,b.date,reviewWindow)&&complaintSim)add(i,j,'repeated-service-request','Recent service request · similar complaint','red',`The property and service are the same or similar, complaint/issue text is similar, and the dates are within ${reviewWindow} days. Check whether this is a duplicate lead, callback, follow-up, or a new visit.`);
    else if(sameAddress&&sameName&&sameService&&withinDays(a.date,b.date,reviewWindow))add(i,j,'recent-repeat-request','Recent repeat · same customer/property/service','purple',`The same customer, property, and service appear within ${reviewWindow} days. Compare complaint details and status to distinguish a duplicate from a callback or follow-up.`);
  }
- const customLimits=[];for(const rule of ruleSettings.custom||[])dpCustomRulePairs(rule,add,customLimits);
+ let customExamined=0;for(const rule of ruleSettings.custom||[]){if(customExamined>=30000){customLimits.push({id:'custom-budget',title:'Custom matching',matched:pairs.size,reason:'shared comparison limit'});break;}customExamined+=dpCustomRulePairs(rule,add,customLimits,30000-customExamined)||0;}
  return{flagsByIndex,notesByIndex,ruleCounts,pairs,contactIndexes,customLimits};
 }
 function decisionLabel(value){return ({duplicate:'Confirmed duplicate',different_customers:'Different customers · keep separate',related_accounts:'Related accounts · keep records',needs_more_info:'Needs more information'})[value]||value||''}
 function recordLabelForIndex(index){const r=rows[index]||{};const idh=dataHeaders.find(h=>/^(lead|record|customer|account|request|ticket)\s*(id|number|#)$/i.test(h.trim()));return `${idh&&val(r,idh)?val(r,idh)+' · ':''}${displayName(r)||'Record row '+(index+1)} (row ${index+1})`}
 function pairLabelForRow(d,index){const otherIndex=d.rowA===index?d.rowB:d.rowA;const r=rows[otherIndex]||{};return `${displayName(r)||'Row '+(otherIndex+1)} · row ${otherIndex+1}`}
 function decisionsForRow(index){return [...reviewDecisions.values()].filter(d=>d.rowA===index||d.rowB===index)}
+function canCheckRecord(index){
+ if(!rows[index]||latestAudit.customLimits?.length)return false;
+ const others=new Set((latestAudit.flagsByIndex[index]||[]).map(f=>f.otherIndex).filter(Number.isInteger));
+ for(const other of others){const decision=reviewDecisions.get(Math.min(index,other)+'|'+Math.max(index,other))?.decision;if(!['duplicate','related_accounts','different_customers'].includes(decision))return false;}
+ if(decisionsForRow(index).some(d=>d.decision==='needs_more_info'))return false;
+ return true;
+}
+function reconcileReviewedRows(){for(const index of reviewedRows)if(!canCheckRecord(index))reviewedRows.delete(index);}
+
 // Infinity DataLab Verification Center. Local evidence review only; no external lookup or auto-approval.
 const VERIFICATION_FIELDS=['Name','Phone','Email','Service address','Service','Pest concern'];
 let verificationState=new Map(), verificationHistory=[], verificationFilter='all', verificationSearch='';
@@ -3763,7 +3772,7 @@ function verificationDataForRow(index){const row=rows[index];if(!row)return {fie
  return {fields,flags,score,...counts};
 }
 function verificationChip(status){const cls=status==='Verified'?'verified':/Conflict|Invalid/.test(status)?'conflict':/Needs|Missing|review/.test(status)?'pending':'neutral';return `<span class="verification-status ${cls}">${escapeHTML(status)}</span>`}
-function verificationPanelHTML(index){const v=verificationDataForRow(index);const detail=v.fields.map(f=>`<article class="verification-field"><div class="verification-field-main"><span class="verification-field-label">${escapeHTML(f.type)}</span><strong>${escapeDisplay(f.value)}</strong><small>${f.manual?`Reviewed ${formatResultDate(f.manual.at)} · ${escapeHTML(f.manual.reviewer)}`:'Not manually verified'}${f.issues.length?' · '+f.issues.length+' evidence warning(s)':''}</small></div><div class="verification-field-meta">${verificationChip(f.status)}<span class="verification-points">${f.score}/100 evidence points</span><button type="button" class="btn" data-verify-field="${escapeHTML(f.field)}" data-verify-index="${index}">Review field →</button></div></article>`).join('');
+function verificationPanelHTML(index){const v=verificationDataForRow(index);const detail=v.fields.map(f=>`<article class="verification-field"><div class="verification-field-main"><span class="verification-field-label">${escapeHTML(f.type)}</span><strong>${escapeDisplay(f.value)}</strong><small>${f.manual?`Reviewed ${escapeHTML(formatResultDate(f.manual.at))} · ${escapeHTML(f.manual.reviewer)}`:'Not manually verified'}${f.issues.length?' · '+f.issues.length+' evidence warning(s)':''}</small></div><div class="verification-field-meta">${verificationChip(f.status)}<span class="verification-points">${f.score}/100 evidence points</span><button type="button" class="btn" data-verify-field="${escapeHTML(f.field)}" data-verify-index="${index}">Review field →</button></div></article>`).join('');
  return `<div class="verification-panel-title"><div><h4>Field verification</h4><p>Each field has its own evidence status. Scores are review priorities, not accuracy probabilities.</p></div><button type="button" class="btn" data-open-verification-center="${index}">Verification Center ↗</button></div><div class="verification-fields">${detail||'<p>No recognizable customer fields were found.</p>'}</div>`;
 }
 function renderVerificationCenter(){const root=$('verificationView');if(!root)return;
@@ -3797,7 +3806,7 @@ function showFieldVerificationEditor(index,field){const row=rows[index];if(!row|
  $('leadDetailOverlay').classList.remove('hidden');$('leadDetailOverlay').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
  $('leadDetailContent').innerHTML=`<form id="fieldVerificationForm" class="field-verification-form"><button class="btn" type="button" id="verificationEditorBack">← Back to lead</button><div class="field-verification-intro"><div class="eyebrow">Field-level evidence</div><h3>Verify ${escapeHTML(type.toLowerCase())}</h3><p>Record your evidence for this specific field. This does not change its value or merge customer records.</p></div><div class="field-verification-value"><small>${escapeHTML(field)}</small><strong>${escapeDisplay(value)}</strong>${verificationChip(summary.status)}<small>${summary.score}/100 illustrative evidence points · score is not a probability</small></div>${summary.issues.length?`<div class="verification-warning"><strong>${summary.issues.length} warning(s) to check</strong>${summary.issues.map(f=>`<p>${escapeHTML(f.label)}: ${escapeHTML(f.detail)}</p>`).join('')}</div>`:''}<label>Verification decision<select id="verificationStatus" required><option value="needs_confirmation" ${prior?.status==='needs_confirmation'?'selected':''}>Needs customer/source confirmation</option><option value="verified" ${prior?.status==='verified'?'selected':''}>Verified for this field</option><option value="unverified" ${prior?.status==='unverified'?'selected':''}>Unverified / reopen</option></select></label><label>Evidence type<select id="verificationEvidenceType" required><option value="customer_confirmation" ${prior?.evidenceType==='customer_confirmation'?'selected':''}>Customer directly confirmed</option><option value="crm_field_history" ${prior?.evidenceType==='crm_field_history'?'selected':''}>Field-level CRM audit history</option><option value="signed_document" ${prior?.evidenceType==='signed_document'?'selected':''}>Signed document / agreement</option><option value="staff_review" ${prior?.evidenceType==='staff_review'?'selected':''}>Staff verified with source</option><option value="integration" ${prior?.evidenceType==='integration'?'selected':''}>Trusted integration record</option><option value="not_available" ${prior?.evidenceType==='not_available'?'selected':''}>Evidence not available</option></select></label><label>Source reference / confirmation details<input id="verificationEvidenceRef" type="text" maxlength="400" placeholder="e.g., customer call date, CRM field history entry, contract number" value="${escapeHTML(prior?.evidenceRef||'')}"></label><label>Reviewer<input id="verificationReviewer" type="text" maxlength="80" placeholder="Your name or initials" value="${escapeHTML(prior?.reviewer||'')}"></label><label>Review note<textarea id="verificationNote" maxlength="700" rows="3" placeholder="Describe what was checked and what remains uncertain">${escapeHTML(prior?.note||'')}</textarea></label><label class="verification-confirm-label"><input type="checkbox" id="verificationAcknowledgement" required> I checked this field against the stated evidence; I am not assuming that a newer record is correct.</label><div class="edit-form-actions"><button class="btn primary" type="submit">Save verification</button><button class="btn" type="button" id="verificationCancel">Cancel</button></div></form>`;
  const back=()=>openLeadDetail(index);$('verificationEditorBack').onclick=back;$('verificationCancel').onclick=back;
- $('fieldVerificationForm').onsubmit=e=>{e.preventDefault();const status=$('verificationStatus').value,evidenceType=$('verificationEvidenceType').value,evidenceRef=$('verificationEvidenceRef').value.trim(),reviewer=$('verificationReviewer').value.trim(),note=$('verificationNote').value.trim();
+ $('fieldVerificationForm').onsubmit=e=>{e.preventDefault();const status=$('verificationStatus').value,evidenceType=$('verificationEvidenceType').value,evidenceRef=scrubSensitivePaymentValue('reference',$('verificationEvidenceRef').value.trim()),reviewer=$('verificationReviewer').value.trim(),note=scrubSensitivePaymentValue('note',$('verificationNote').value.trim());
   if(!$('verificationAcknowledgement').checked)return;
   if(status==='verified'&&(!validFieldValue(type,value)||!reviewer||!evidenceRef||evidenceType==='not_available')){showToast('To verify: enter a valid value, reviewer, and specific source evidence.');return;}
   if(status!=='verified'&&!reviewer){showToast('Add a reviewer or initials for the audit trail.');return;}
@@ -3813,7 +3822,7 @@ function applyAuditAnnotations(){
  latestAudit=buildAuditAnalysis();
  const temporal=buildDateAuditAnalysis(latestAudit);
  latestAudit.dateAuditByIndex=temporal.flags;latestAudit.dateColumns=temporal.columns;latestAudit.dateRows=temporal.dates;
- latestAudit.verification=buildVerificationAnalysis();
+ latestAudit.verification=buildVerificationAnalysis();reconcileReviewedRows();
  rows=rows.map((r,i)=>{
    rowKey(r);const clean={...r};AUDIT_COLUMNS.forEach(c=>delete clean[c]);
    const decisions=decisionsForRow(i);
@@ -3853,7 +3862,7 @@ function stats(){
  const qualityHeaders=generalQualityHeaders(),total=rows.length*qualityHeaders.length;let missing=0,byCol={};qualityHeaders.forEach(h=>byCol[h]=0);
  rows.forEach(r=>qualityHeaders.forEach(h=>{if(isBlank(r[h])){missing++;byCol[h]++}}));
  const completeness=total?Math.round((total-missing)/total*100):0;let exact=0;const seen=new Set();
- rows.forEach(r=>{const key=JSON.stringify(dataHeaders.map(h=>String(r[h]??'').trim().toLowerCase()));if(seen.has(key))exact++;else seen.add(key)});
+ rows.forEach(r=>{const key=JSON.stringify(dataHeaders.map(h=>String(r[h]??'')));if(seen.has(key))exact++;else seen.add(key)});
  let invalidEmails=0;const eh=emailHeader();if(eh)rows.forEach(r=>{const e=val(r,eh);if(e&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))invalidEmails++});
  const duplicateIndexes=new Set();latestAudit.flagsByIndex.forEach((fs,i)=>{if((fs&&fs.length)||dateFlagsFor(i).length)duplicateIndexes.add(i)});
  return{missing,byCol,completeness,exact,invalidEmails,contactIndexes:latestAudit.contactIndexes,duplicateIndexes,duplicateCount:duplicateIndexes.size,contactCount:latestAudit.contactIndexes.size,auditByIndex:latestAudit.flagsByIndex,auditNotesByIndex:latestAudit.notesByIndex,auditPairCount:latestAudit.pairs.size,auditRuleCounts:latestAudit.ruleCounts};
@@ -3872,11 +3881,11 @@ function paymentColumns(){
  return {status,method,last4,expiry,token,brand,applicable:!!(status||method||last4||expiry||token||brand)};
 }
 function isSensitivePaymentColumn(header){
- const h=String(header||'').trim().replace(/[_-]+/g,' ').replace(/\s+/g,' ');
+ const h=String(header||'').trim().replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\s+/g,' ');
  // Card metadata such as Card On File, Card Last 4, and Expiry is intentionally retained.
  return /\b(?:credit\s*card|debit\s*card|card|cc|payment)\s*(?:number|no\.?|#|pan|full\s*number)\b/i.test(h)
   ||/^(?:pan|primary\s*account\s*number|(?:card\s*)?(?:cvv|cvc|ccv)(?:\s*(?:2|code|number|value))?|(?:card\s*)?security\s*(?:code|number|value)|(?:card\s*)?verification\s*(?:code|value))$/i.test(h)
-  ||/\b(?:card|cc|payment)\s*(?:token|secret|api\s*key)\b/i.test(h);
+  ||/\b(?:card|cc|payment|bank)\s*(?:vault|token|secret|api\s*key)\b/i.test(h);
 }
 function luhnPaymentCardNumber(digits){if(!/^\d{13,19}$/.test(digits))return false;let sum=0,alt=false;for(let i=digits.length-1;i>=0;i--){let n=+digits[i];if(alt){n*=2;if(n>9)n-=9}sum+=n;alt=!alt}return sum%10===0;}
 function scrubSensitivePaymentValue(header,value){
@@ -4015,7 +4024,7 @@ function updateBeginnerFlow(){
  setText('stepReviewBadge', !rows.length ? 'No file loaded' : s.duplicateCount ? `${s.duplicateCount.toLocaleString()} to check` : 'No matches found');
  setText('stepCleanBadge', `${cleanCount.toLocaleString()} with no flags`);
  const reviewBtn=$('stepReviewBtn'); if(reviewBtn) reviewBtn.innerHTML=`Review ${s.duplicateCount.toLocaleString()} records <span aria-hidden="true">→</span>`;
- const cleanBtn=$('stepCleanBtn'); if(cleanBtn) cleanBtn.textContent=`View ${cleanCount.toLocaleString()} clean records`;
+ const cleanBtn=$('stepCleanBtn'); if(cleanBtn) cleanBtn.textContent=`View ${cleanCount.toLocaleString()} records with no match flags`;
 }
 
 // Preview frames and restricted browser contexts may deny History API writes.
@@ -4034,7 +4043,7 @@ function dpLoadStandaloneTechnicians(matrix,name,mode){
  const usable=matrix.filter(r=>Array.isArray(r)&&r.some(v=>String(v??'').trim()!==''));
  if(usable.length<2)throw Error('Include column names and at least one service record.');
  const width=usable.reduce((m,r)=>Math.max(m,r.length),0),seen=new Set();
- const cols=Array.from({length:width},(_,i)=>{const raw=String(usable[0][i]??'').replace(/^\uFEFF/,'').trim()||`Column ${i+1}`;let h=raw,n=1;while(seen.has(h.toLowerCase()))h=`${raw} (${++n})`;seen.add(h.toLowerCase());return h;});
+ const cols=Array.from({length:width},(_,i)=>{const raw=dpSafeHeader(String(usable[0][i]??'').replace(/^\uFEFF/,''))||`Column ${i+1}`;let h=raw,n=1;while(seen.has(h.toLowerCase()))h=`${raw} (${++n})`;seen.add(h.toLowerCase());return h;});
  const imported=usable.slice(1).map(cells=>Object.fromEntries(cols.map((h,i)=>[h,scrubSensitivePaymentValue(h,cells[i])])));
  dpStandaloneTechRows=imported;dpStandaloneTechName=name;dpStandaloneReportMode=mode;
  document.body.classList.remove('dp-upload-only');document.body.classList.remove('dp-technician-only','dp-sales-only');document.body.classList.add(mode==='sales'?'dp-sales-only':'dp-technician-only');
@@ -4110,7 +4119,7 @@ function render(){
  if(dpRulePreviewData!==null&&!dpRulePreviewFresh()){dpInvalidateRulePreview();const p=$('dpRulesPreview');if(p)p.textContent='Data changed. Preview the current dataset again before applying rules.';}
  applyAuditAnnotations();dpShowAuditLimit();renderKPIs();dpRenderTimeSavings();renderChart();renderPreview();renderFullTable();renderQuality();renderVerificationCenter();renderResults();renderAllRecords();if(document.getElementById('leadOverviewView')?.classList.contains('active'))renderLeadOverview();populateSelects();setText('datasetStatus',datasetName);updateBeginnerFlow();refreshWorkspaceUX();renderHome();if(document.getElementById('ruleBuilderView')?.classList.contains('active'))dpRenderRules();dpSyncWorkspaceGate();window.dpTechnicianPage?.sync();
 }
-function renderKPIs(){let s=stats();setText('kpiRecords',rows.length.toLocaleString());setText('kpiComplete',Math.max(0,rows.length-s.duplicateCount).toLocaleString());setText('kpiDuplicates',s.duplicateCount.toLocaleString());setText('kpiMissing',getDataQualityIssues().length.toLocaleString());setText('kpiRecordsNote',rows.length+' records in the current file');setText('kpiCompleteNote',`${Math.max(0,rows.length-s.duplicateCount)} records have no match flags · click to view`);$('kpiCompleteNote').className='kpi-note '+(s.duplicateCount?'warn':'good');setText('kpiDuplicatesNote',s.duplicateCount?`${s.auditPairCount} possible match pair(s) · both records are marked`:'No possible matches found');setText('kpiMissingNote',getDataQualityIssues().length?'Records with missing, invalid or outdated details':'No data-quality warnings');$('qualityRing').style.setProperty('--score',s.completeness+'%');setText('qualityRingText',s.completeness+'%');setText('qualityLabel',!rows.length?'No dataset loaded':s.completeness>=90?'Strong data completeness':s.completeness>=70?'Good start, a few gaps':'Needs a closer review');setText('qualityDesc',!rows.length?'Upload your CSV or Excel file, or select Try sample to explore the checks.':s.missing?`${s.missing} blank cells across ${dataHeaders.length} source columns. Verify important contact fields before using this data.`:'No blank fields detected. Review possible matches before using the list.');setText('auditMissing',s.missing.toLocaleString());setText('auditExact',s.exact.toLocaleString());setText('auditContact',s.contactCount.toLocaleString());setText('auditEmail',s.invalidEmails.toLocaleString());let q=[];q.push({type:s.missing?'amber':'green',icon:s.missing?'!':'✓',title:'Missing details',desc:s.missing+' blank cells across the source data',n:s.missing});q.push({type:s.duplicateCount?'amber':'green',icon:s.duplicateCount?'⧉':'✓',title:'Possible matches',desc:s.duplicateCount?`${s.duplicateCount} records need a closer look`:'No possible matches were found',n:s.duplicateCount+' records'});q.push({type:s.invalidEmails?'red':'green',icon:s.invalidEmails?'＠':'✓',title:'Email format checks',desc:s.invalidEmails?'Some email values do not look valid':'No invalid-looking email formats detected',n:s.invalidEmails});q.push({type:'green',icon:'⌂',title:'Address comparison',desc:'Household, incomplete-contact, complaint, ID and service-stage combinations are reviewed; shared address alone does not confirm duplication',n:'Info'});$('qualitySummary').innerHTML=q.map(x=>`<div class="quality-row"><div class="qicon ${x.type}">${x.icon}</div><div class="qcopy"><b>${x.title}</b><small>${x.desc}</small></div><div class="qnum">${x.n}</div></div>`).join('')}
+function renderKPIs(){let s=stats();setText('kpiRecords',rows.length.toLocaleString());setText('kpiComplete',rowsForSheet('clean').length.toLocaleString());setText('kpiDuplicates',s.duplicateCount.toLocaleString());setText('kpiMissing',getDataQualityIssues().length.toLocaleString());setText('kpiRecordsNote',rows.length+' records in the current file');setText('kpiCompleteNote',`${rowsForSheet('clean').length} records have no match flags · click to view`);$('kpiCompleteNote').className='kpi-note '+(s.duplicateCount?'warn':'good');setText('kpiDuplicatesNote',s.duplicateCount?`${s.auditPairCount} possible match pair(s) · both records are marked`:'No possible matches found');setText('kpiMissingNote',getDataQualityIssues().length?'Records with missing, invalid or outdated details':'No data-quality warnings');$('qualityRing').style.setProperty('--score',s.completeness+'%');setText('qualityRingText',s.completeness+'%');setText('qualityLabel',!rows.length?'No dataset loaded':s.completeness>=90?'Strong data completeness':s.completeness>=70?'Good start, a few gaps':'Needs a closer review');setText('qualityDesc',!rows.length?'Upload your CSV file, or select Try sample to explore the checks.':s.missing?`${s.missing} blank cells across ${dataHeaders.length} source columns. Verify important contact fields before using this data.`:'No blank fields detected. Review possible matches before using the list.');setText('auditMissing',s.missing.toLocaleString());setText('auditExact',s.exact.toLocaleString());setText('auditContact',s.contactCount.toLocaleString());setText('auditEmail',s.invalidEmails.toLocaleString());let q=[];q.push({type:s.missing?'amber':'green',icon:s.missing?'!':'✓',title:'Missing details',desc:s.missing+' blank cells across the source data',n:s.missing});q.push({type:s.duplicateCount?'amber':'green',icon:s.duplicateCount?'⧉':'✓',title:'Possible matches',desc:s.duplicateCount?`${s.duplicateCount} records need a closer look`:'No possible matches were found',n:s.duplicateCount+' records'});q.push({type:s.invalidEmails?'red':'green',icon:s.invalidEmails?'＠':'✓',title:'Email format checks',desc:s.invalidEmails?'Some email values do not look valid':'No invalid-looking email formats detected',n:s.invalidEmails});q.push({type:'green',icon:'⌂',title:'Address comparison',desc:'Household, incomplete-contact, complaint, ID and service-stage combinations are reviewed; shared address alone does not confirm duplication',n:'Info'});$('qualitySummary').innerHTML=q.map(x=>`<div class="quality-row"><div class="qicon ${x.type}">${x.icon}</div><div class="qcopy"><b>${x.title}</b><small>${x.desc}</small></div><div class="qnum">${x.n}</div></div>`).join('')}
 function populateSelects(){let current=$('chartColumnSelect').value;let opts=dataHeaders.map(h=>`<option value="${escapeHTML(h)}">${escapeHTML(h)}</option>`).join('');$('chartColumnSelect').innerHTML=opts;if(dataHeaders.includes(current))$('chartColumnSelect').value=current;else $('chartColumnSelect').value=dataHeaders.find(h=>/status|service|source|city|category/i.test(h))||dataHeaders[0]||'';let old=$('tableColumnFilter').value;$('tableColumnFilter').innerHTML='<option value="">All columns</option>'+headers.map(h=>`<option value="${escapeHTML(h)}">${escapeHTML(h)}</option>`).join('');if(headers.includes(old))$('tableColumnFilter').value=old}
 function valueCounts(column){let m={};rows.forEach(r=>{let v=val(r,column)||'(Blank)';m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8)}
 function renderChart(){let col=$('chartColumnSelect').value||headers.find(h=>/status|service|source|city/i.test(h))||headers[0];if(!col||!rows.length){$('distributionChart').innerHTML='<div class="data-empty">Upload a dataset to see a chart.</div>';return}let data=valueCounts(col),max=Math.max(1,...data.map(x=>x[1]));$('distributionChart').innerHTML=data.map(([label,n])=>`<div class="bar-row"><div class="bar-label" title="${escapeHTML(label)}">${escapeHTML(label)}</div><div class="bar-track"><div class="bar-fill" style="width:${n/max*100}%"></div></div><div class="bar-count">${n}</div></div>`).join('');setText('chartCaption',`Top ${data.length} values in “${col}”`)}
@@ -4311,16 +4320,16 @@ function tableHTML(data,maxRows=10,markDup=false){
  }).join('')}</tbody></table>`;
 }
 function renderPreview(){$('previewTable').innerHTML=tableHTML(rows,8,true);setText('previewSub',`${rows.length} records · ${dataHeaders.length} source columns · issues highlighted in their fields · detail status shown for each record`);setText('previewFoot',`Showing ${Math.min(8,rows.length)} of ${rows.length} records · select a highlighted field to inspect its review evidence`);bindSort($('previewTable'))}
-function rowsForSheet(sheet=activeDataSheet){const qualityIndices=sheet==='completeness'?getDataQualityIssueIndexes():null;return rows.filter((r,i)=>{const flagged=hasReviewFlags(i);return sheet==='review'?flagged:sheet==='clean'?!flagged:sheet==='completeness'?qualityIndices.has(i):true})}
+function rowsForSheet(sheet=activeDataSheet){const qualityIndices=sheet==='completeness'?getDataQualityIssueIndexes():null;return rows.filter((r,i)=>{const flagged=hasReviewFlags(i);return sheet==='review'?flagged:sheet==='clean'?!flagged&&!latestAudit.customLimits?.length:sheet==='completeness'?qualityIndices.has(i):true})}
 function updateSheetTabs(){
- const review=rows.filter((r,i)=>hasReviewFlags(i)).length,clean=rows.length-review,total=Math.max(1,rows.length);
+ const review=rows.filter((r,i)=>hasReviewFlags(i)).length,clean=rowsForSheet('clean').length,total=Math.max(1,rows.length);
  const checkedReview=rows.reduce((n,r,i)=>n+(hasReviewFlags(i)&&reviewedRows.has(i)?1:0),0),uncheckedReview=Math.max(0,review-checkedReview);
  const tabCounts={sheetAllCount:rows.length,sheetReviewCount:review,sheetCleanCount:clean,sheetCompletenessCount:getDataQualityIssues().length};
  Object.entries(tabCounts).forEach(([id,count])=>{const el=$(id),value=count.toLocaleString();if(el.textContent!==value){el.textContent=value;el.classList.remove('count-updated');void el.offsetWidth;el.classList.add('count-updated')}});
  document.querySelectorAll('.sheet-tab[data-sheet]').forEach(b=>{const active=b.dataset.sheet===activeDataSheet;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false');b.tabIndex=active?0:-1;const label=b.querySelector('.sheet-tab-title')?.textContent?.trim()||'Leads',count=b.querySelector('.sheet-count')?.textContent||'0',description=b.querySelector('.sheet-tab-desc')?.textContent?.trim()||'';b.setAttribute('aria-label',`${label}, ${count} records${active?', selected':''}. ${description}`);b.title=description});
  const activeTab=document.querySelector(`.sheet-tab[data-sheet="${activeDataSheet}"]`);if(activeTab)$('fullTable').setAttribute('aria-labelledby',activeTab.id);
- setText('dataSheetTitle',activeDataSheet==='all'?'All records':activeDataSheet==='review'?'Needs review':activeDataSheet==='completeness'?'Data completeness':'Clean records');
- setText('sheetHelp',activeDataSheet==='completeness'?'These records have missing, invalid, conflicting, or manually outdated information. Open a record to inspect warnings and review suggested values. No values are filled automatically.':activeDataSheet==='review'?'These leads matched one or more checks. Both sides of each match are included, and each record has a note explaining why it was marked. Review the reasons before making changes.':activeDataSheet==='clean'?'These records have no match or date-review flags. Some details may still be incomplete, so check before using them.':'This is your complete record list. Choose Needs review to inspect possible matches, or Clean records to see records with no match flags.');
+ setText('dataSheetTitle',activeDataSheet==='all'?'All records':activeDataSheet==='review'?'Needs review':activeDataSheet==='completeness'?'Data completeness':'No match flags');
+ setText('sheetHelp',activeDataSheet==='completeness'?'These records have missing, invalid, conflicting, or manually outdated information. Open a record to inspect warnings and review suggested values. No values are filled automatically.':activeDataSheet==='review'?'These leads matched one or more checks. Both sides of each match are included, and each record has a note explaining why it was marked. Review the reasons before making changes.':activeDataSheet==='clean'?'These records have no match or date-review flags. Some details may still be incomplete, so check before using them.':'This is your complete record list. Choose Needs review to inspect possible matches, or No match flags to see records with no match flags.');
  const reviewPct=rows.length?review/rows.length*100:0,cleanPct=rows.length?clean/rows.length*100:0;
  $('sheetProgressReview').style.width=reviewPct+'%';$('sheetProgressClean').style.width=cleanPct+'%';
  $('sheetProgressReview').title=`${review} records need review (${Math.round(reviewPct)}%)`;$('sheetProgressClean').title=`${clean} records have no match flags (${Math.round(cleanPct)}%)`;
@@ -4329,20 +4338,20 @@ function updateSheetTabs(){
  let chips='';
  if(!rows.length){chips='<span class="sheet-quick-label">Quick actions</span><span class="sheet-quick-empty">Load a file or try sample data to get started.</span>'}
  else if(activeDataSheet==='all'){
-  chips='<span class="sheet-quick-label">Jump to</span>'+action('switch-review',`⚑ Needs review <b>${review}</b>`,'primary')+action('switch-clean',`✓ Clean records <b>${clean}</b>`,'clean')+action('filter-missing','! Find missing details','');
+  chips='<span class="sheet-quick-label">Jump to</span>'+action('switch-review',`⚑ Needs review <b>${review}</b>`,'primary')+action('switch-clean',`✓ No match flags <b>${clean}</b>`,'clean')+action('filter-missing','! Find missing details','');
  }
  else if(activeDataSheet==='review'){
   chips='<span class="sheet-quick-label">Show</span>'+action('filter-unchecked',`◷ Not checked <b>${uncheckedReview}</b>`,'review',reviewStatusFilter==='unchecked')+action('filter-checked',`✓ Checked <b>${checkedReview}</b>`,'',reviewStatusFilter==='checked')+action('filter-address','⌂ Same address','review',matchTypeFilter==='address')+action('filter-contact','☎ Phone / email','',matchTypeFilter==='contact')+action('filter-service','▤ Service match','',matchTypeFilter==='service')+action('reset-filters','↺ Reset','');
  }
  else if(activeDataSheet==='completeness'){chips='<span class="sheet-quick-label">Next step</span>'+action('export-current','↓ Export incomplete leads','')+action('switch-all','← All records','');}
  else {
-  chips='<span class="sheet-quick-label">Next step</span>'+action('filter-missing','! Clean records with missing details','')+action('export-current','↓ Export clean list','clean')+action('switch-all','← All records','');
+  chips='<span class="sheet-quick-label">Next step</span>'+action('filter-missing','! No match flags with missing details','')+action('export-current','↓ Export clean list','clean')+action('switch-all','← All records','');
  }
  $('sheetQuickActions').innerHTML=chips;
 }
 function flagMatchesType(flag,type){if(type==='all')return true;if(type==='custom')return String(flag.code||'').startsWith('custom-');if(type==='date')return /date|stale|outdated|newer|activity/.test(String(flag.code||''));const c=String(flag.code||'');if(type==='address')return /address|property-id/.test(c);if(type==='contact')return /phone|email|contact/.test(c);if(type==='service')return /service|complaint|repeat-request/.test(c);if(type==='property')return /different-address|multi-property|property-id|similar-address/.test(c);if(type==='repeat')return /repeat|duplicate-lead-id|request-id|name-address-service-match/.test(c);if(type==='ids')return /id|cross-source|source-system/.test(c);if(type==='fuzzy')return /similar/.test(c);return true}
 function filteredRows(opts={}){let q=$('tableSearch').value.toLowerCase().trim(),col=$('tableColumnFilter').value,matchType=$('matchTypeFilter')?.value||'all',reviewStatus=opts.ignoreReviewStatus?'all':($('reviewStatusFilter')?.value||'all'),qualityIndexes=matchType==='quality'?getDataQualityIssueIndexes():null;return rowsForSheet().filter(r=>{const i=rows.indexOf(r),flags=latestAudit.flagsByIndex[i]||[],qualityFilter=$('qualityFilter')?.value||'all';if(activeDataSheet==='completeness'&&qualityFilter!=='all'){const quality=dataQualityForRow(r,i),reasons=quality.reasons.join(' ').toLowerCase();const patterns={contact:/phone|email|contact/,address:/address|house|unit|property location/,name:/name|identity/,service:/service|pest concern|pest category/,conflict:/invalid|conflict|future|placeholder|unrecognized/,unverifiable:/insufficient independent/,outdated:/outdated/};if(!patterns[qualityFilter]?.test(reasons))return false;}if(matchType==='missing'){if(!dataHeaders.some(h=>isBlank(r[h])))return false}else if(matchType==='quality'){if(!qualityIndexes.has(i))return false}else if(matchType==='date'&&!dateFlagsFor(i).length)return false;else if(matchType!=='all'&&matchType!=='date'&&!flags.some(f=>flagMatchesType(f,matchType)))return false;if(reviewStatus==='unchecked'&&reviewedRows.has(i))return false;if(reviewStatus==='checked'&&!reviewedRows.has(i))return false;return !q||(col?val(r,col):headers.map(h=>val(r,h)).join(' ')).toLowerCase().includes(q)})}
-function renderFullTable(){dpUpdateReviewedExportButton();updateSheetTabs();$('qualityFilterGroup').style.display=activeDataSheet==='completeness'?'':'none';let data=filteredRows();const sourceCount=rowsForSheet().length,checkedInSheet=rowsForSheet().filter(r=>reviewedRows.has(rows.indexOf(r))).length;setText('tabActionTitle',activeDataSheet==='review'?'Review possible matches':activeDataSheet==='clean'?'Explore clean records':activeDataSheet==='completeness'?'Fix incomplete information':'Find the records you need');setText('tabActionHint',activeDataSheet==='review'?'Highlighted fields show each potential problem. Click a value’s review point to compare records and see the evidence. Checking a record does not remove its warnings.':activeDataSheet==='clean'?'These records have no match flags. You can search and export this list, or open a record to inspect its details.':activeDataSheet==='completeness'?'Open a record to see exactly what is missing and any suggestions drawn from related records or its notes. Verify before editing.':'Use match type and review progress to narrow your list. Click a record to expand it, or select the review point beside a highlighted value to inspect its evidence.');$('reviewNextBtn').title=activeDataSheet==='review'?'Open the next record that has not been checked yet.':'Switch to Needs review to use this action.';$('markVisibleReviewedBtn').title=activeDataSheet==='review'?'Mark the currently filtered review records as checked. Warnings stay in place.':'Available in the Needs review tab.';$('reviewNextBtn').disabled=activeDataSheet!=='review';$('markVisibleReviewedBtn').disabled=activeDataSheet!=='review'||data.length===0;setText('markVisibleReviewedBtn',activeDataSheet==='review'&&data.length?`✓ Mark ${data.length} visible checked`:'✓ Mark visible checked');const statusText=reviewStatusFilter==='unchecked'?'not checked yet':reviewStatusFilter==='checked'?'already checked':'all review statuses';setText('tabLiveStatus',`Showing ${data.length} of ${sourceCount} records in this tab · ${checkedInSheet} of ${sourceCount} in this list marked checked · ${statusText}`);$('tabLiveStatus').classList.toggle('has-results',data.length>0);if(sortKey)data=data.slice().sort((a,b)=>String(a[sortKey]??'').localeCompare(String(b[sortKey]??''),undefined,{numeric:true,sensitivity:'base'})*sortDir);let maxPage=Math.max(0,Math.ceil(data.length/pageSize)-1);page=Math.min(page,maxPage);let start=page*pageSize;const table=$('fullTable');table.classList.remove('tab-content-enter');table.innerHTML=tableHTML(data.slice(start,start+pageSize),pageSize,true);void table.offsetWidth;table.classList.add('tab-content-enter');setText('tableCountLabel',`${data.length} ${activeDataSheet==='all'?'records':activeDataSheet==='review'?'records to check':activeDataSheet==='completeness'?'incomplete records':'records with no match flags'}`);setText('tableFoot',`Page ${page+1} of ${Math.max(1,Math.ceil(data.length/pageSize))} · ${data.length} record(s) after filters`);$('prevPageBtn').disabled=page<=0;$('nextPageBtn').disabled=page>=maxPage;bindSort(table)}
+function renderFullTable(){dpUpdateReviewedExportButton();updateSheetTabs();$('qualityFilterGroup').style.display=activeDataSheet==='completeness'?'':'none';let data=filteredRows();const sourceCount=rowsForSheet().length,checkedInSheet=rowsForSheet().filter(r=>reviewedRows.has(rows.indexOf(r))).length;setText('tabActionTitle',activeDataSheet==='review'?'Review possible matches':activeDataSheet==='clean'?'Explore records with no match flags':activeDataSheet==='completeness'?'Fix incomplete information':'Find the records you need');setText('tabActionHint',activeDataSheet==='review'?'Highlighted fields show each potential problem. Click a value’s review point to compare records and see the evidence. Checking a record does not remove its warnings.':activeDataSheet==='clean'?'These records have no match flags. You can search and export this list, or open a record to inspect its details.':activeDataSheet==='completeness'?'Open a record to see exactly what is missing and any suggestions drawn from related records or its notes. Verify before editing.':'Use match type and review progress to narrow your list. Click a record to expand it, or select the review point beside a highlighted value to inspect its evidence.');$('reviewNextBtn').title=activeDataSheet==='review'?'Open the next record that has not been checked yet.':'Switch to Needs review to use this action.';$('markVisibleReviewedBtn').title=activeDataSheet==='review'?'Check eligible records across all filtered pages. Open match pairs cannot be checked.':'Available in the Needs review tab.';$('reviewNextBtn').disabled=activeDataSheet!=='review';$('markVisibleReviewedBtn').disabled=activeDataSheet!=='review'||data.length===0;setText('markVisibleReviewedBtn',activeDataSheet==='review'&&data.length?`✓ Check eligible in ${data.length} filtered records`:'✓ Check eligible filtered records');const statusText=reviewStatusFilter==='unchecked'?'not checked yet':reviewStatusFilter==='checked'?'already checked':'all review statuses';setText('tabLiveStatus',`Showing ${data.length} of ${sourceCount} records in this tab · ${checkedInSheet} of ${sourceCount} in this list marked checked · ${statusText}`);$('tabLiveStatus').classList.toggle('has-results',data.length>0);if(sortKey)data=data.slice().sort((a,b)=>String(a[sortKey]??'').localeCompare(String(b[sortKey]??''),undefined,{numeric:true,sensitivity:'base'})*sortDir);let maxPage=Math.max(0,Math.ceil(data.length/pageSize)-1);page=Math.min(page,maxPage);let start=page*pageSize;const table=$('fullTable');table.classList.remove('tab-content-enter');table.innerHTML=tableHTML(data.slice(start,start+pageSize),pageSize,true);void table.offsetWidth;table.classList.add('tab-content-enter');setText('tableCountLabel',`${data.length} ${activeDataSheet==='all'?'records':activeDataSheet==='review'?'records to check':activeDataSheet==='completeness'?'incomplete records':'records with no match flags'}`);setText('tableFoot',`Page ${page+1} of ${Math.max(1,Math.ceil(data.length/pageSize))} · ${data.length} record(s) after filters`);$('prevPageBtn').disabled=page<=0;$('nextPageBtn').disabled=page>=maxPage;bindSort(table)}
 function bindSort(root){root.querySelectorAll('th[data-sort]').forEach(th=>th.addEventListener('click',()=>{let k=th.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1}renderFullTable();renderPreview()}));bindRowDetails(root)}
 function renderQuality(){
  const nh=nameHeaders(),missingMapped=[];
@@ -4365,7 +4374,7 @@ function logReopenedReviews(reason){
  });
 }
 function cleanFormatting(){if(reviewDecisions.size&& !confirm('Formatting cleanup may change match results. Reopen existing review decisions? Their previous decisions will remain in the audit history.'))return;return processDataAction('Tidying field values','Normalizing formatting while retaining all previous values.',()=>{logReopenedReviews('Reopened after formatting cleanup');reviewDecisions.clear();reviewedRows.clear();let changed=0;rows=rows.map(r=>{let out={...r};dataHeaders.forEach(h=>{let before=String(out[h]??''),after=before.trim();if(/e.?mail/i.test(h))after=after.toLowerCase();if(/^(state|province)$/i.test(h))after=after.toUpperCase();if(/zip|postal/i.test(h))after=after.trim();if(after!==before){trackFieldChange(r,h,before,after,'formatting','','Tidy formatting: spaces, email casing or state code');out[h]=after;changed++}});return out});render();addAssistantMessage(`Formatting cleanup finished. I trimmed extra spaces and normalized email casing and state codes where applicable. **${changed} cell values** changed. Cross-field flags and notes were recalculated for both records in each matched pair. I did not merge or delete records.`,false)})}
-function removeExactDuplicates(){return processDataAction('Reviewing exact duplicates','Comparing every source field before removing identical copies.',()=>{logReopenedReviews('Reopened after exact duplicate removal');reviewDecisions.clear();reviewedRows.clear();let seen=new Map(),before=rows.length;const previous=rows.slice();rows=rows.filter((r,index)=>{let k=JSON.stringify(dataHeaders.map(h=>String(r[h]??'').trim().toLowerCase()));if(seen.has(k)){const firstIndex=seen.get(k);removedExactRows.push({row:Object.fromEntries(dataHeaders.map(h=>[h,String(r[h]??'')])),lead:recordLabelForIndex(index),sameAs:recordLabelForIndex(firstIndex),removedAt:new Date().toISOString(),reason:'All source columns identical after trim and case-insensitive comparison'});return false}seen.set(k,index);return true});let n=before-rows.length;render();addAssistantMessage(`Removed **${n} exact duplicate row${n===1?'':'s'}** where every source field matched after trimming spaces and ignoring letter case. I left shared-address and shared-contact records untouched unless the entire row matched. All audit flags and notes were recalculated. Changes are listed under Clean data & changes.`,false)})}
+function removeExactDuplicates(){return processDataAction('Reviewing exact duplicates','Comparing every source field before removing identical copies.',()=>{logReopenedReviews('Reopened after exact duplicate removal');reviewDecisions.clear();reviewedRows.clear();let seen=new Map(),before=rows.length;const previous=rows.slice();rows=rows.filter((r,index)=>{let k=JSON.stringify(dataHeaders.map(h=>String(r[h]??'')));if(seen.has(k)){const firstIndex=seen.get(k);removedExactRows.push({row:Object.fromEntries(dataHeaders.map(h=>[h,String(r[h]??'')])),lead:recordLabelForIndex(index),sameAs:recordLabelForIndex(firstIndex),removedAt:new Date().toISOString(),reason:'All source columns identical without normalizing case or whitespace'});return false}seen.set(k,index);return true});let n=before-rows.length;render();addAssistantMessage(`Removed **${n} exact duplicate row${n===1?'':'s'}** where every source field matched exactly, including case and whitespace. I left shared-address and shared-contact records untouched unless the entire row matched. All audit flags and notes were recalculated. Changes are listed under Clean data & changes.`,false)})}
 function downloadSample(){const cols=Object.keys(DEMO[0]||{});downloadCSV(DEMO,'datalab_sample_leads.csv',cols)}
 function csvEscape(v){
  let s=String(v??'');
@@ -4554,7 +4563,7 @@ function csvExportCell(row,column){
 function dpUpdateReviewedExportButton(){
  const button=document.getElementById('dpExportReviewedBtn');
  if(!button)return;
- const count=rows.reduce((n,_row,index)=>n+(reviewedRows.has(index)?1:0),0);
+ const count=rows.reduce((n,_row,index)=>n+(reviewedRows.has(index)&&canCheckRecord(index)?1:0),0);
  const label=`Export reviewed CSV; ${count} checked ${count===1?'record':'records'}`;
  button.disabled=count===0;
  button.setAttribute('aria-label',label);
@@ -4564,7 +4573,7 @@ function dpUpdateReviewedExportButton(){
 function dpExportReviewedRecords(){
  // Checked records and records with saved match-review decisions are tracked
  // together in reviewedRows. Never infer reviewed status from an automatic flag.
- const reviewed=rows.filter((_row,index)=>reviewedRows.has(index));
+ const reviewed=rows.filter((_row,index)=>reviewedRows.has(index)&&canCheckRecord(index));
  if(!reviewed.length){showToast('No reviewed records yet. Mark records as checked to export them.');dpUpdateReviewedExportButton();return;}
  const reviewColumn='Review Status';
  // Preserve the full original/edited fields and all existing audit annotations.
@@ -4580,67 +4589,115 @@ function downloadCSV(data,fileName,columns=headers){
  if(!data.length){alert('There are no records to export.');return}
  const incomplete=(latestAudit.customLimits||[]).length>0&&dpStandaloneTechRows===null;
  let coverage='DataLab audit coverage';while(columns.includes(coverage))coverage+=' (audit)';const cols=incomplete?[...columns,coverage]:columns;
- if(incomplete)data=data.map(r=>({...r,[coverage]:'Incomplete audit: one or more custom rules reached a safety limit. Re-run narrower rules before treating records as clean.'}));
- const csv=[cols.map(csvEscape).join(','),...data.map(r=>cols.map(h=>csvEscape(csvExportCell(r,h))).join(','))].join('\r\n');
+ if(incomplete)data=data.map(r=>({...r,[coverage]:'Incomplete audit: one or more audit checks reached a safety limit. Re-run narrower rules before treating records as clean.'}));
+ const csv=[cols.map(csvEscape).join(','),...data.map(r=>cols.map(h=>csvEscape(scrubSensitivePaymentValue(h,csvExportCell(r,h)))).join(','))].join('\r\n');
  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=fileName;a.click();URL.revokeObjectURL(url);
 }
+// Export-only OOXML writer. Never parses files; all user values are inline text, never formulas.
+const DataLabWorkbook=(()=>{
+ const enc=new TextEncoder(),max=20_000_000;
+ const xml=v=>String(v??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/_x([0-9a-f]{4})_/gi,'_x005F_x$1_').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ const decl='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const main='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+ const col=i=>{let s='';for(let n=i+1;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s;};
+ const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+ function crc32(b){let n=0xffffffff;for(const v of b)n=crcTable[(n^v)&255]^(n>>>8);return (n^0xffffffff)>>>0;}
+ function archive(files){let offset=0;const chunks=[],directory=[];for(const [path,value] of files){
+  const name=enc.encode(path),data=enc.encode(value),crc=crc32(data);
+  if(offset+data.length+100>max)throw Error('Audit workbook is too large. Export each sheet as CSV instead.');
+  const local=new Uint8Array(30+name.length),l=new DataView(local.buffer);
+  l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x800,true);l.setUint32(14,crc,true);l.setUint32(18,data.length,true);l.setUint32(22,data.length,true);l.setUint16(26,name.length,true);local.set(name,30);
+  const central=new Uint8Array(46+name.length),c=new DataView(central.buffer);
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);central.set(name,46);
+  chunks.push(local,data);directory.push(central);offset+=local.length+data.length;
+ }
+ const end=new Uint8Array(22),e=new DataView(end.buffer),size=directory.reduce((n,c)=>n+c.length,0);
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,offset,true);
+ return new Blob([...chunks,...directory,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ }
+ const utils={
+  book_new:()=>({Sheets:Object.create(null),SheetNames:[]}),
+  aoa_to_sheet:rows=>({rows}),
+  json_to_sheet:(rows,{header})=>({rows:[header,...rows.map(r=>header.map(h=>r[h]))]}),
+  book_append_sheet:(w,s,name)=>{if(!name||name.length>31||/[:\\/?*\[\]]/.test(name)||w.SheetNames.includes(name))throw Error('Invalid worksheet name.');w.SheetNames.push(name);w.Sheets[name]=s;}
+ };
+ function build(w){
+  let total=0;const files=[];
+  for(const [i,name] of w.SheetNames.entries()){
+   const sheet=w.Sheets[name],rows=sheet.rows;let length=0,parts=[];
+   const heads=rows[0]||[];
+   for(const [r,row] of rows.entries()){
+    const value=row.map((v,c)=>{if(v===null||v===undefined||v==='')return '';const txt=scrubSensitivePaymentValue(r?heads[c]:'',v);if(txt.length>32767)throw Error('A workbook cell exceeds Excel’s text limit. Export CSV instead.');return '<c r="'+col(c)+(r+1)+'" t="inlineStr"><is><t xml:space="preserve">'+xml(txt)+'</t></is></c>';}).join('');
+    const part='<row r="'+(r+1)+'">'+value+'</row>';length+=part.length;if(total+length>max)throw Error('Audit workbook is too large. Export each sheet as CSV instead.');parts.push(part);
+   }
+   const widths=sheet['!cols']?.map((v,c)=>'<col min="'+(c+1)+'" max="'+(c+1)+'" width="'+Math.max(8,Math.min(100,Number(v.wch)||16))+'" customWidth="1"/>').join('');
+   files.push(['xl/worksheets/sheet'+(i+1)+'.xml',decl+'<worksheet xmlns="'+main+'">'+(widths?'<cols>'+widths+'</cols>':'')+'<sheetData>'+parts.join('')+'</sheetData></worksheet>']);total+=length;
+  }
+  files.push(['[Content_Types].xml',decl+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+w.SheetNames.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>']);
+  files.push(['_rels/.rels',decl+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>']);
+  files.push(['xl/workbook.xml',decl+'<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets>'+w.SheetNames.map((name,i)=>'<sheet name="'+xml(name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>']);
+  files.push(['xl/_rels/workbook.xml.rels',decl+'<Relationships xmlns="'+pkg+'">'+w.SheetNames.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>']);
+  return archive(files);
+ }
+ function writeFile(w,name){const url=URL.createObjectURL(build(w)),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ return {utils,build,writeFile};
+})();
+
 async function exportWorkbook(){
  try{
-   if(!window.XLSX)await loadSheetJS();
-   if(!window.XLSX)throw new Error('The Excel workbook library could not load. Check your internet connection, or export the current sheet as CSV instead.');
-   const flagged=rows.filter((r,i)=>hasReviewFlags(i)),clean=rows.filter((r,i)=>!hasReviewFlags(i));
-   const wb=XLSX.utils.book_new();
-   if(latestAudit.customLimits?.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Audit coverage','Incomplete: custom-rule safety limit reached. Re-run narrower rules before treating records as clean.'],['Rule','Matched pairs','Reason'],...latestAudit.customLimits.map(x=>[x.title,x.matched,x.reason])]),'Audit Coverage Warning');
-   const toSheet=(records,cols=headers)=>records.length?XLSX.utils.json_to_sheet(records,{header:cols}):XLSX.utils.aoa_to_sheet([cols]);
+   const flagged=rows.filter((r,i)=>hasReviewFlags(i)),clean=rowsForSheet('clean');
+   const wb=DataLabWorkbook.utils.book_new();
+   if(latestAudit.customLimits?.length)DataLabWorkbook.utils.book_append_sheet(wb,DataLabWorkbook.utils.aoa_to_sheet([['Audit coverage','Incomplete: audit safety limit reached. Re-run narrower rules before treating records as clean.'],['Rule','Matched pairs','Reason'],...latestAudit.customLimits.map(x=>[x.title,x.matched,x.reason])]),'Audit Coverage Warning');
+   const toSheet=(records,cols=headers)=>records.length?DataLabWorkbook.utils.json_to_sheet(records,{header:cols}):DataLabWorkbook.utils.aoa_to_sheet([cols]);
    const rowsFromDecision=values=>{const ix=new Set();reviewDecisions.forEach(d=>{if(values.includes(d.decision)){ix.add(d.rowA);ix.add(d.rowB)}});return [...ix].sort((a,b)=>a-b).map(i=>rows[i]).filter(Boolean)};
    const confirmedDuplicates=rowsFromDecision(['duplicate']);
    const relatedRecords=rowsFromDecision(['different_customers','related_accounts']);
    const quality=getDataQualityIssues().map(x=>({...x.row,'Data Quality Reasons':x.reasons.join(' | ')}));
-   XLSX.utils.book_append_sheet(wb,toSheet(rows),'All Leads');
-   XLSX.utils.book_append_sheet(wb,toSheet(originalRows,dataHeaders),'Original Upload');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(rows),'All Leads');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(originalRows,dataHeaders),'Original Upload');
    const fieldCols=['Lead','Field','Previous Value','Current Value','Change Type','Reviewed By','Source or Reason','Changed At'];
    const fieldRows=fieldChanges.map(c=>({'Lead':c.lead,'Field':c.field,'Previous Value':c.before,'Current Value':c.after,'Change Type':c.type,'Reviewed By':c.reviewer,'Source or Reason':c.note,'Changed At':formatResultDate(c.at)}));
-   XLSX.utils.book_append_sheet(wb,toSheet(fieldRows,fieldCols),'Field Changes');
-   XLSX.utils.book_append_sheet(wb,toSheet(flagged),'Needs Review');
-   XLSX.utils.book_append_sheet(wb,toSheet(clean),'Clean Records');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(fieldRows,fieldCols),'Field Changes');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(flagged),'Needs Review');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(clean),'No Match Flags');
    const readyRows=getReadyResultEntries().map(x=>x.row);
-   XLSX.utils.book_append_sheet(wb,toSheet(readyRows),'Ready to Use');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(readyRows),'Ready (Audit Checks)');
    const removedCols=[...dataHeaders,'Removed At','Duplicate Of','Reason'];
    const removedReport=removedExactRows.map(e=>({...e.row,'Removed At':e.removedAt,'Duplicate Of':e.sameAs,'Reason':e.reason}));
-   XLSX.utils.book_append_sheet(wb,toSheet(removedReport,removedCols),'Removed Exact Rows');
-   XLSX.utils.book_append_sheet(wb,toSheet(confirmedDuplicates),'Confirmed Duplicates');
-   XLSX.utils.book_append_sheet(wb,toSheet(relatedRecords),'Related Records');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(removedReport,removedCols),'Removed Exact Rows');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(confirmedDuplicates),'Confirmed Duplicates');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(relatedRecords),'Related Records');
    const qualityCols=[...headers.filter(h=>h!==REVIEW_NOTE), 'Data Quality Reasons'];
-   XLSX.utils.book_append_sheet(wb,toSheet(quality,qualityCols),'Data Quality Issues');
-   XLSX.utils.book_append_sheet(wb,toSheet(quality,qualityCols),'Data Completeness');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(quality,qualityCols),'Data Quality Issues');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(quality,qualityCols),'Data Completeness');
    const suggestionRows=rows.flatMap((r,i)=>suggestionsFor(i).map(s=>({'Lead':recordLabelForIndex(i),'Missing Field':s.field,'Suggested Value':s.value,'Source Row':s.otherIndex+1,'Evidence':s.detail,'Verification Status':'Not verified - do not apply automatically'})));
-   XLSX.utils.book_append_sheet(wb,toSheet(suggestionRows,['Lead','Missing Field','Suggested Value','Source Row','Evidence','Verification Status']),'Suggested Values');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(suggestionRows,['Lead','Missing Field','Suggested Value','Source Row','Evidence','Verification Status']),'Suggested Values');
    const dateAuditColumns=['Lead','Flag','Field','This Value','Record Date','Date Source','Related Lead','Related Value','Compared Date','Evidence','Confidence','Verification'];
    const dateAuditRows=rows.flatMap((r,i)=>dateFlagsFor(i).map(f=>({Lead:recordLabelForIndex(i),Flag:f.label,Field:f.field,'This Value':f.value,'Record Date':f.date,'Date Source':f.source,'Related Lead':f.otherIndex!==null?recordLabelForIndex(f.otherIndex):'','Related Value':f.otherValue,'Compared Date':f.otherDate,Evidence:f.detail,Confidence:f.confidence,Verification:'Suggested only · verify before editing'})));
-   XLSX.utils.book_append_sheet(wb,toSheet(dateAuditRows,dateAuditColumns),'Date Audit Flags');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(dateAuditRows,dateAuditColumns),'Date Audit Flags');
    const verificationRows=rows.flatMap((r,i)=>getVerificationFlags(i).map(f=>({Lead:recordLabelForIndex(i),Category:f.category,Flag:f.label,Field:f.field,Severity:f.priority,Evidence:f.evidence,Explanation:f.detail,'Related Lead':Number.isInteger(f.otherIndex)?recordLabelForIndex(f.otherIndex):'','Suggested Only':'Yes - manual verification required'})));
    const verificationCols=['Lead','Category','Flag','Field','Severity','Evidence','Explanation','Related Lead','Suggested Only'];
-   XLSX.utils.book_append_sheet(wb,toSheet(verificationRows,verificationCols),'Verification Alerts');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(verificationRows,verificationCols),'Verification Alerts');
    const verificationFieldCols=['Lead','Field','Field Type','Current Value','Status','Evidence Score','Evidence Source','Source Reference','Reviewed By','Reviewed At'];
    const verificationFieldRows=rows.flatMap((r,i)=>verificationDataForRow(i).fields.map(f=>({'Lead':recordLabelForIndex(i),'Field':f.field,'Field Type':f.type,'Current Value':f.value,Status:f.status,'Evidence Score':f.score,'Evidence Source':f.manual?.evidenceType||'','Source Reference':f.manual?.evidenceRef||'','Reviewed By':f.manual?.reviewer||'','Reviewed At':f.manual?.at?formatResultDate(f.manual.at):''})));
-   XLSX.utils.book_append_sheet(wb,toSheet(verificationFieldRows,verificationFieldCols),'Field Verification');
-   XLSX.utils.book_append_sheet(wb,toSheet(verificationHistory.map(h=>({'Lead':h.lead,'Field':h.field,'Previous Status':h.previousStatus,'New Status':h.status,'Evidence Type':h.evidenceType,'Reference':h.evidenceRef,'Reviewer':h.reviewer,'Note':h.note,'Reviewed At':formatResultDate(h.at)})),['Lead','Field','Previous Status','New Status','Evidence Type','Reference','Reviewer','Note','Reviewed At']),'Verification History');
-   if(paymentColumns().applicable){const payCols=['Lead','Card Assessment','Evidence','Source Fields','Card Required Policy','Recommended Action'];const payRows=rows.map((r,i)=>{const p=paymentAssessment(r);return {'Lead':recordLabelForIndex(i),'Card Assessment':p.label,'Evidence':p.detail,'Source Fields':p.fields.join(' | '),'Card Required Policy':requireCardOnFile?'Yes':'No','Recommended Action':p.action}});XLSX.utils.book_append_sheet(wb,toSheet(payRows,payCols),'Card on File Check');}
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(verificationFieldRows,verificationFieldCols),'Field Verification');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(verificationHistory.map(h=>({'Lead':h.lead,'Field':h.field,'Previous Status':h.previousStatus,'New Status':h.status,'Evidence Type':h.evidenceType,'Reference':h.evidenceRef,'Reviewer':h.reviewer,'Note':h.note,'Reviewed At':formatResultDate(h.at)})),['Lead','Field','Previous Status','New Status','Evidence Type','Reference','Reviewer','Note','Reviewed At']),'Verification History');
+   if(paymentColumns().applicable){const payCols=['Lead','Card Assessment','Evidence','Source Fields','Card Required Policy','Recommended Action'];const payRows=rows.map((r,i)=>{const p=paymentAssessment(r);return {'Lead':recordLabelForIndex(i),'Card Assessment':p.label,'Evidence':p.detail,'Source Fields':p.fields.join(' | '),'Card Required Policy':requireCardOnFile?'Yes':'No','Recommended Action':p.action}});DataLabWorkbook.utils.book_append_sheet(wb,toSheet(payRows,payCols),'Card on File Check');}
    const households=householdGroups().flatMap(g=>g.ids.map(i=>({'Property Address':g.street,'Lead':recordLabelForIndex(i),'Named Contacts':g.people,'Pest Categories':g.services.join(', '),'Comment':'Relationship only, not confirmed duplicate'})));
-   XLSX.utils.book_append_sheet(wb,toSheet(households,['Property Address','Lead','Named Contacts','Pest Categories','Comment']),'Household Groups');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(households,['Property Address','Lead','Named Contacts','Pest Categories','Comment']),'Household Groups');
    const pairDetails=[];latestAudit.flagsByIndex.forEach((flags,i)=>flags.forEach(f=>{if(i<f.otherIndex)pairDetails.push({'Lead A':recordLabelForIndex(i),'Lead B':recordLabelForIndex(f.otherIndex),'Match Reason':f.label,'Priority':f.priority,'Review Guidance':f.detail})}));
-   XLSX.utils.book_append_sheet(wb,toSheet(pairDetails,['Lead A','Lead B','Match Reason','Priority','Review Guidance']),'Match Details');
-   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Setting','Value'],['Repeated request window (days)',reviewWindow],['Household matching','Address + pest/service can match despite different names, phones, emails'],['Identity safeguard','Different people at same address may be legitimate related accounts'],['Incomplete records','Unverifiable status is kept separate from duplicate status'],['Suggestions','Review only. Human must verify and save changes'],['Outdated information','Manual or previously replaced values are confirmed; date-based flags are review-only suggestions'],['Date freshness threshold (days)',freshnessWindow],['Date comparison','Compare last-updated timestamps when both present; otherwise compare lead/created dates at lower confidence'],['Date safeguard','A new lead date is not proof of a field update; address changes can be multi-property'],['Field verification','Manual review required. Verified fields need reviewer, reference and specific supporting evidence'],['Evidence scores','Illustrative prioritization weights only, not statistical probability or auto-approval'],['Source hierarchy','Direct customer confirmation and field-level CRM audit trails outweigh whole-record timestamps'],['Cross CRM','Customer IDs are scoped to source system; independent matching evidence is required'],['Service checks','Contract overlaps, canceled/scheduled conflicts, visit/completion chronology and legitimate stages'],['Property checks','Service vs billing addresses; moved/tenant notes; approximate ZIP/state checks are non-authoritative'],['Records','Never auto-merge or delete as part of matching']]),'Audit Configuration');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(pairDetails,['Lead A','Lead B','Match Reason','Priority','Review Guidance']),'Match Details');
+   DataLabWorkbook.utils.book_append_sheet(wb,DataLabWorkbook.utils.aoa_to_sheet([['Setting','Value'],['Repeated request window (days)',reviewWindow],['Household matching','Address + pest/service can match despite different names, phones, emails'],['Identity safeguard','Different people at same address may be legitimate related accounts'],['Incomplete records','Unverifiable status is kept separate from duplicate status'],['Suggestions','Review only. Human must verify and save changes'],['Outdated information','Manual or previously replaced values are confirmed; date-based flags are review-only suggestions'],['Date freshness threshold (days)',freshnessWindow],['Date comparison','Compare last-updated timestamps when both present; otherwise compare lead/created dates at lower confidence'],['Date safeguard','A new lead date is not proof of a field update; address changes can be multi-property'],['Field verification','Manual review required. Verified fields need reviewer, reference and specific supporting evidence'],['Evidence scores','Illustrative prioritization weights only, not statistical probability or auto-approval'],['Source hierarchy','Direct customer confirmation and field-level CRM audit trails outweigh whole-record timestamps'],['Cross CRM','Customer IDs are scoped to source system; independent matching evidence is required'],['Service checks','Contract overlaps, canceled/scheduled conflicts, visit/completion chronology and legitimate stages'],['Property checks','Service vs billing addresses; moved/tenant notes; approximate ZIP/state checks are non-authoritative'],['Records','Never auto-merge or delete as part of matching']]),'Audit Configuration');
    const historyRows=reviewHistory.map(h=>({'Lead A':h.leadA,'Lead B':h.leadB,'Decision':decisionLabel(h.decision),'Previous Decision':decisionLabel(h.previousDecision),'Reviewed By':h.reviewer,'Review Note':h.note,'Reviewed At':formatResultDate(h.reviewedAt),'Match Reasons':h.matchReasons.join(' | ')}));
    const historyCols=['Lead A','Lead B','Decision','Previous Decision','Reviewed By','Review Note','Reviewed At','Match Reasons'];
-   XLSX.utils.book_append_sheet(wb,toSheet(historyRows,historyCols),'Review History');
+   DataLabWorkbook.utils.book_append_sheet(wb,toSheet(historyRows,historyCols),'Review History');
    const decisionCounts={};reviewDecisions.forEach(d=>decisionCounts[decisionLabel(d.decision)]=(decisionCounts[decisionLabel(d.decision)]||0)+1);
-   const summary=[['Infinity DataLab review summary','Count'],['Dataset',datasetName],['Total records',rows.length],['Records needing match review',flagged.length],['Records with no match flags',clean.length],['Matched record pairs',latestAudit.pairs.size],['Confirmed duplicate pairs',[...reviewDecisions.values()].filter(d=>d.decision==='duplicate').length],['Related/different-customer pairs',[...reviewDecisions.values()].filter(d=>['different_customers','related_accounts'].includes(d.decision)).length],['Data quality issue leads',quality.length],['Unverifiable leads',quality.filter(q=>q['Data Quality Reasons'].includes('Insufficient independent')).length],['Household address groups',householdGroups().length],['Repeated request window (days)',reviewWindow],['Date freshness threshold (days)',freshnessWindow],['Date alerts',rows.reduce((n,r,i)=>n+dateFlagsFor(i).length,0)],['Verification alerts',rows.reduce((n,r,i)=>n+getVerificationFlags(i).length,0)],['Fields marked verified',rows.reduce((n,r,i)=>n+verificationDataForRow(i).verified,0)],['Verification history entries',verificationHistory.length],['Review history entries',reviewHistory.length],['Note','Confirmed Duplicates are review decisions only. No record is automatically merged or deleted. Clean Records means no match-rule flags, not necessarily complete data.'],['',''],['Review decision','Pair count'],...Object.entries(decisionCounts),['',''],['Matched rule','Pair count'],...Object.entries(latestAudit.ruleCounts)];
-   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),'Audit Summary');
-   const widths=headers.map(h=>({wch:Math.min(34,Math.max(12,String(h).length+3))}));['All Leads','Needs Review','Clean Records','Confirmed Duplicates','Related Records','Data Quality Issues','Data Completeness'].forEach(name=>{wb.Sheets[name]['!cols']=widths});
+   const summary=[['Infinity DataLab review summary','Count'],['Dataset',datasetName],['Total records',rows.length],['Records needing match review',flagged.length],['Records with no match flags',clean.length],['Matched record pairs',latestAudit.pairs.size],['Confirmed duplicate pairs',[...reviewDecisions.values()].filter(d=>d.decision==='duplicate').length],['Related/different-customer pairs',[...reviewDecisions.values()].filter(d=>['different_customers','related_accounts'].includes(d.decision)).length],['Data quality issue leads',quality.length],['Unverifiable leads',quality.filter(q=>q['Data Quality Reasons'].includes('Insufficient independent')).length],['Household address groups',householdGroups().length],['Repeated request window (days)',reviewWindow],['Date freshness threshold (days)',freshnessWindow],['Date alerts',rows.reduce((n,r,i)=>n+dateFlagsFor(i).length,0)],['Verification alerts',rows.reduce((n,r,i)=>n+getVerificationFlags(i).length,0)],['Fields marked verified',rows.reduce((n,r,i)=>n+verificationDataForRow(i).verified,0)],['Verification history entries',verificationHistory.length],['Review history entries',reviewHistory.length],['Note','Confirmed Duplicates are review decisions only. No record is automatically merged or deleted. No Match Flags means no match-rule flags, not necessarily complete data.'],['',''],['Review decision','Pair count'],...Object.entries(decisionCounts),['',''],['Matched rule','Pair count'],...Object.entries(latestAudit.ruleCounts)];
+   DataLabWorkbook.utils.book_append_sheet(wb,DataLabWorkbook.utils.aoa_to_sheet(summary),'Audit Summary');
+   const widths=headers.map(h=>({wch:Math.min(34,Math.max(12,String(h).length+3))}));['All Leads','Needs Review','No Match Flags','Confirmed Duplicates','Related Records','Data Quality Issues','Data Completeness'].forEach(name=>{wb.Sheets[name]['!cols']=widths});
    wb.Sheets['Audit Summary']['!cols']=[{wch:48},{wch:42}];wb.Sheets['Review History']['!cols']=historyCols.map(h=>({wch:Math.min(40,Math.max(14,h.length+4))}));
-   XLSX.writeFile(wb,'datalab_audit_workbook.xlsx');showToast('Workbook exported with the matching results and review history.');
+   DataLabWorkbook.writeFile(wb,'datalab_audit_workbook.xlsx');showToast('Workbook exported with the matching results and review history.');
  }catch(err){alert(err.message||'Could not create the Excel workbook.')}
 }
 function clearChat(){$('chatMessages').innerHTML='';chatHistory=[]}
@@ -4648,7 +4705,7 @@ function clearChat(){$('chatMessages').innerHTML='';chatHistory=[]}
 function addAssistantMessage(html,isUser){let el=document.createElement('div');el.className='message'+(isUser?' user':'');el.innerHTML=`<div class="msg-avatar">${isUser?'You':'✦'}</div><div class="bubble">${html}</div>`;$('chatMessages').appendChild(el);$('chatMessages').scrollTop=$('chatMessages').scrollHeight;chatHistory.push({user:isUser,text:html})}
 
 function answerQuery(q){let l=q.toLowerCase(),s=stats(),eh=emailHeader(),ph=phoneHeader(),ah=addressHeader(),sh=statusHeader(),svh=serviceHeader();if(/summari|overview|describe|dataset|how much data|how many rows|what.*data/.test(l)){let msg=`Your file has **${rows.length} leads** and **${dataHeaders.length} fields**. **${s.completeness}%** of the details are filled in, with **${s.missing} blank cells**. The app marked **${s.duplicateCount} leads for review across ${s.auditPairCount} possible match pair(s)** and found **${s.invalidEmails} email address(es) that may be typed incorrectly**. `;if(sh){let top=valueCounts(sh).slice(0,3).map(([k,n])=>`${escapeHTML(k)} (${n})`).join(', ');msg+=`Most common ${escapeHTML(sh)} values: ${top}. `}msg+=`Every matched pair is marked on both records with a reason and a partner-specific note. These flags are suggestions to review, not proof that two records are the same customer.`;return msg}
-if(/duplicate|same person|repeat|matching record|duplicate contact|flagged|same phone|same email|same address.*service|different service|permutation|combination|cross.field|match rules/.test(l)){let indexes=[...s.duplicateIndexes],ruleSummary=Object.entries(s.auditRuleCounts).sort((a,b)=>b[1]-a[1]).map(([name,count])=>`<li><strong>${escapeHTML(name)}</strong>: ${count} pair(s)</li>`).join('');let shown=indexes.slice(0,12).map(i=>{let r=rows[i],name=displayName(r),labels=(s.auditByIndex[i]||[]).map(f=>escapeHTML(f.label));return `Row ${i+1}${name?' · '+escapeHTML(name):''}${ah?' · '+escapeHTML(val(r,ah)):''}<br><strong>Flags:</strong> ${labels.join('; ')||'—'}`}).join('<br><br>');if(!indexes.length)return 'I did not find matches using the available name, address, service, phone, and email columns. A repeated address is flagged when names differ, including when service types differ. A shared address with the same or missing identity details alone is not enough to flag a match. Check that the column headers are recognizable.';return `I flagged **${s.duplicateCount} records across ${s.auditPairCount} matched pair(s)**. Every pair is marked on both rows, and both rows get a note naming the matching lead and the rule.<br><br><strong>Rules that matched:</strong><ul>${ruleSummary}</ul><strong>Example flagged records:</strong><br>${shown}<br><br>Color indicates the rule type. A repeated address with different names is flagged even across different services; an address-only repeat without a name difference is not enough. No records are automatically merged.`}
+if(/duplicate|same person|repeat|matching record|duplicate contact|flagged|same phone|same email|same address.*service|different service|permutation|combination|cross.field|match rules/.test(l)){let indexes=[...s.duplicateIndexes],ruleSummary=Object.entries(s.auditRuleCounts).sort((a,b)=>b[1]-a[1]).map(([name,count])=>`<li><strong>${escapeHTML(name)}</strong>: ${count} pair(s)</li>`).join('');let shown=indexes.slice(0,12).map(i=>{let r=rows[i],name=displayName(r),labels=(s.auditByIndex[i]||[]).map(f=>escapeHTML(f.label));return `Row ${i+1}${name?' · '+escapeHTML(name):''}${ah?' · '+escapeHTML(val(r,ah)):''}<br><strong>Flags:</strong> ${labels.join('; ')||'—'}`}).join('<br><br>');if(latestAudit.customLimits?.length)return 'Audit incomplete due to the safety limit. Split the file or narrow the rules before drawing conclusions.';if(!indexes.length)return 'I did not find matches using the available name, address, service, phone, and email columns. A repeated address is flagged when names differ, including when service types differ. A shared address with the same or missing identity details alone is not enough to flag a match. Check that the column headers are recognizable.';return `I flagged **${s.duplicateCount} records across ${s.auditPairCount} matched pair(s)**. Every pair is marked on both rows, and both rows get a note naming the matching lead and the rule.<br><br><strong>Rules that matched:</strong><ul>${ruleSummary}</ul><strong>Example flagged records:</strong><br>${shown}<br><br>Color indicates the rule type. A repeated address with different names is flagged even across different services; an address-only repeat without a name difference is not enough. No records are automatically merged.`}
 if(/missing|blank|empty|incomplete|not filled/.test(l)){let arr=Object.entries(s.byCol).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);if(!arr.length)return 'No blank cells were found in the source data. You should still verify contact details and check whether required fields are present.';let out=arr.map(([h,n])=>`<li><strong>${escapeHTML(h)}</strong>: ${n} blank (${Math.round(n/Math.max(1,rows.length)*100)}% of rows)</li>`).join('');return `I found **${getDataQualityIssues().length} records with data-quality warnings** and **${s.missing} blank cells**. Open Data Completeness to inspect each warning and suggestions. Columns with missing values:<ul>${out}</ul>Prioritize fields needed for contacting or servicing customers. Do not guess missing information.`}
 if(/household|family|same property|shared property/.test(l)){const groups=householdGroups();return `There are **${groups.length} property group(s)** with multiple lead records. The first groups are: ${groups.slice(0,6).map(g=>escapeHTML(g.street)+' ('+g.ids.length+' leads)').join('; ')}. These may be legitimate household members or related services, not confirmed duplicates. Open Data quality to inspect them.`}
 if(/email|e-mail/.test(l)){if(!eh)return 'I could not identify an email column. Name a column explicitly or check whether the column header includes “email”.';let invalid=rows.map((r,i)=>({r,i,v:val(r,eh)})).filter(x=>x.v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.v));let miss=rows.filter(r=>isBlank(r[eh])).length;return `Email column: **${escapeHTML(eh)}**. Missing: **${miss}**. Invalid-looking format: **${invalid.length}**. ${invalid.length?`Examples: ${invalid.slice(0,6).map(x=>`row ${x.i+1} (“${escapeHTML(x.v)}”)`).join(', ')}.`:'No invalid-looking email formats found.'} This only checks the format. It does not confirm an inbox exists or belongs to the customer.`}
@@ -4702,7 +4759,7 @@ function openHomeAction(action){
 }
 function homeAcceptFile(file){
  if(!file)return;
- if(!/\.(csv|tsv|txt|xlsx|xls)$/i.test(file.name)){showToast('Please select a CSV or Excel file.');return}
+ if(!/\.(csv|tsv|txt)$/i.test(file.name)){showToast('Please select a CSV file.');return}
  try{const dt=new DataTransfer();dt.items.add(file);$('fileInput').files=dt.files;$('fileInput').dispatchEvent(new Event('change',{bubbles:true}));}
  catch(err){showToast('Please use Choose file to select your dataset.');}
 }
@@ -4969,12 +5026,12 @@ function showLeadEditor(index,focusPosition=null){
  $('leadUpdateForm').onsubmit=e=>{e.preventDefault();
  const reviewer=scrubSensitivePaymentValue('reviewer',$('fieldReviewer').value.trim()),note=scrubSensitivePaymentValue('reason',$('fieldReason').value.trim());if(!note||!$('verifyFieldChanges').checked)return;
  const pending=dataHeaders.map((field,i)=>({field,before:String(row[field]??''),after:scrubSensitivePaymentValue(field,$('leadUpdateForm').querySelector(`[data-field-position="${i}"]`).value),wasStale:outdatedFields(row).has(field),stale:$('leadUpdateForm').querySelector(`[data-outdated-position="${i}"]`).checked}));
- const actual=pending.filter(c=>c.before!==c.after||c.wasStale!==c.stale);if(!actual.length){showToast('No details changed.');return}
+ if(pending.some(c=>c.after.length>DP_CELL_LIMIT)){showToast('A field exceeds 12,000 characters. Shorten it before saving.');return;}const actual=pending.filter(c=>c.before!==c.after||c.wasStale!==c.stale);if(!actual.length){showToast('No details changed.');return}
  const changedIds=actual.filter(c=>c.before!==c.after&&/^(?:lead|customer|account|record|request|ticket|contact)\s*(?:id|number|#)$/i.test(c.field.trim()));
  if(changedIds.length&&!window.confirm('You are changing a source record identifier ('+changedIds.map(c=>c.field).join(', ')+'). This can affect references when importing data back into a CRM. Confirm the new identifier against the source system before continuing. Save anyway?'))return;
  const stale=new Set(outdatedFields(row));
  dpSavedEdits.push({key:rowKey(row),fields:actual.map(c=>({...c})),reviewer,note,at:new Date().toISOString(),undone:false});
- actual.forEach(c=>{if(c.before!==c.after){const previous=verificationRecord(row,c.field);if(previous){const event={...previous,previousStatus:previous.status,status:'needs_confirmation',note:'Field value changed; previous verification must be repeated.',at:new Date().toISOString()};verificationHistory.push(event);verificationState.set(verificationKey(row,c.field),event);} }if(c.before!==c.after)trackFieldChange(row,c.field,c.before,c.after,'verified update',reviewer,note);if(c.wasStale!==c.stale)trackFieldChange(row,c.field,c.after,c.after,c.stale?'marked outdated':'marked current',reviewer,note);row[c.field]=c.after;c.stale?stale.add(c.field):stale.delete(c.field)});
+ actual.forEach(c=>{if(c.before!==c.after){const previous=verificationRecord(row,c.field);if(previous){const event={...previous,previousStatus:previous.status,status:'needs_confirmation',note:'Field value changed; previous verification must be repeated.',at:new Date().toISOString()};verificationHistory.push(event);verificationState.set(verificationKey(row,c.field),event);} }if(c.before!==c.after)trackFieldChange(row,c.field,c.before,c.after,'verified update',reviewer,note);if(c.wasStale!==c.stale)trackFieldChange(row,c.field,c.after,c.after,c.stale?'marked outdated':'marked current',reviewer,note);row[c.field]=scrubSensitivePaymentValue(c.field,c.after);c.stale?stale.add(c.field):stale.delete(c.field)});
  fieldStatuses.set(rowKey(row),stale);
  reviewDecisions.forEach((d,k)=>{if(d.rowA===index||d.rowB===index){reviewHistory.push({...d,leadA:recordLabelForIndex(d.rowA),leadB:recordLabelForIndex(d.rowB),decision:'Reopened after record details changed',previousDecision:d.decision,reviewedAt:new Date().toISOString(),note,reviewer});reviewDecisions.delete(k);reviewedRows.delete(d.rowA);reviewedRows.delete(d.rowB)}});reviewedRows.delete(index);
  expandedLeadKey=rowKey(row);render();openLeadDetail(index);showToast(`Saved ${actual.length} changed field(s). Previous values are kept in history.`);
@@ -5031,7 +5088,7 @@ function openLeadDetail(index){
  const dateAlerts=dateFlagsFor(index);
  const flags=latestAudit.flagsByIndex[index]||[];
  let matchHTML='';
- if(!flags.length){matchHTML='<div class="no-match-panel"><strong>No match flags found for this record.</strong><br>This record appears in Clean Records. Still check any missing details or data-quality warnings before using it.</div>'}
+ if(!flags.length){matchHTML='<div class="no-match-panel"><strong>No match flags found for this record.</strong><br>This record appears in No Match Flags. Still check any missing details or data-quality warnings before using it.</div>'}
  else{
   const byOther=new Map();flags.forEach(f=>{if(!byOther.has(f.otherIndex))byOther.set(f.otherIndex,[]);byOther.get(f.otherIndex).push(f)});
   matchHTML=[...byOther.entries()].map(([otherIndex,pairFlags])=>{
@@ -5057,11 +5114,11 @@ function openLeadDetail(index){
  $('leadDetailContent').querySelectorAll('.save-review-decision-btn').forEach(button=>button.addEventListener('click',()=>{
    const form=button.closest('.pair-review-form'),pairKey=form?.dataset.pairKey,decision=form?.querySelector('.review-decision-select')?.value;
    if(!pairKey||!decision){showToast('Choose an outcome before saving.');return}
-   const [rowA,rowB]=pairKey.split('|').map(Number),previous=reviewDecisions.get(pairKey)||{},reviewer=form.querySelector('.reviewer-input').value.trim(),note=form.querySelector('.review-note-input').value.trim(),reviewedAt=new Date().toISOString();
+   const [rowA,rowB]=pairKey.split('|').map(Number),previous=reviewDecisions.get(pairKey)||{},reviewer=form.querySelector('.reviewer-input').value.trim(),note=scrubSensitivePaymentValue('note',form.querySelector('.review-note-input').value.trim()),reviewedAt=new Date().toISOString();
    const matchReasons=[...new Set([...(latestAudit.flagsByIndex[rowA]||[]).filter(f=>f.otherIndex===rowB).map(f=>f.label),...(latestAudit.flagsByIndex[rowB]||[]).filter(f=>f.otherIndex===rowA).map(f=>f.label)])];
    const entry={rowA,rowB,decision,previousDecision:previous.decision||'',reviewer,note,reviewedAt,matchReasons};
-   reviewDecisions.set(pairKey,entry);reviewHistory.push({pairKey,leadA:recordLabelForIndex(rowA),leadB:recordLabelForIndex(rowB),...entry});reviewedRows.add(rowA);reviewedRows.add(rowB);
-   const currentIndex=activeDetailIndex;render();openLeadDetail(currentIndex);showToast('Review decision saved for both records.');
+   reviewDecisions.set(pairKey,entry);reviewHistory.push({pairKey,leadA:recordLabelForIndex(rowA),leadB:recordLabelForIndex(rowB),...entry});reviewedRows.delete(rowA);reviewedRows.delete(rowB);
+   const currentIndex=activeDetailIndex;render();openLeadDetail(currentIndex);showToast('Decision saved. Check each record after resolving all its match pairs.');
  }));
  const markBtn=$('markReviewedBtn');
  if(reviewedRows.has(index)){markBtn.textContent='✓ Marked as checked';markBtn.classList.remove('primary');markBtn.classList.add('reviewed-action')}
@@ -5073,7 +5130,7 @@ function toggleReviewed(){
  if(activeDetailIndex===null)return;
  const index=activeDetailIndex;
  if(reviewedRows.has(index)){reviewedRows.delete(index);showToast('Review mark removed. The match flag is still in place.')}
- else{reviewedRows.add(index);showToast('Marked as checked. The match flag is still in place.')}
+ else{if(!canCheckRecord(index)){showToast('Resolve every outstanding match pair before checking this record.');return;}reviewedRows.add(index);showToast('Marked as checked. The match flag is still in place.')}
  openLeadDetail(index);renderFullTable();renderPreview();renderQuality();
 }
 
@@ -5095,44 +5152,44 @@ function detectCSVDelimiter(text,extension='csv'){
  const choice=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
  return choice&&choice[1]>0?choice[0]:',';
 }
+const DP_FILE_LIMIT=2_000_000,DP_ROW_LIMIT=5000,DP_COLUMN_LIMIT=100,DP_CELL_LIMIT=12000,DP_TOTAL_CELLS=250000;
+function dpSafeHeader(h){h=String(h??'').trim();if(h.length>256)throw Error('Column names must be 256 characters or fewer.');if(['__proto__','constructor','prototype'].includes(h.toLowerCase()))throw Error('Reserved column name: '+h+'. Rename it in your CSV and retry.');return h;}
+function dpValidateMatrix(matrix){if(!Array.isArray(matrix)||matrix.length>DP_ROW_LIMIT+1)throw Error('Upload at most 5,000 records per file. Split larger CSVs.');let width=0;for(const r of matrix){if(!Array.isArray(r)||r.length>DP_COLUMN_LIMIT||r.some(v=>String(v??'').length>DP_CELL_LIMIT))throw Error('CSV exceeds the 100-column or 12,000-character cell limit.');width=Math.max(width,r.length);}if(width*matrix.length>DP_TOTAL_CELLS)throw Error('CSV contains too many cells. Split it into smaller files.');}
 function parseCSV(text,delimiter=','){
- const input=String(text??'').replace(/^\uFEFF/,'');
- const out=[];let row=[],field='',quoted=false;
+ const input=String(text??'').replace(/^\uFEFF/,'');if(input.length>DP_FILE_LIMIT)throw Error('CSV exceeds 2 MB. Split the file.');
+ const out=[];let row=[],field='',quoted=false,closed=false,cells=0;
+ const pushField=()=>{if(field.length>DP_CELL_LIMIT||row.length>=DP_COLUMN_LIMIT||++cells>DP_TOTAL_CELLS)throw Error('CSV exceeds the safety limits. Split the file.');row.push(field);field='';closed=false;};
+ const pushRow=()=>{pushField();if(out.length>=DP_ROW_LIMIT+1)throw Error('Upload at most 5,000 records per file.');out.push(row);row=[];};
  for(let i=0;i<input.length;i++){
   const ch=input[i];
-  if(quoted){
-   if(ch==='"'&&input[i+1]==='"'){field+='"';i++}
-   else if(ch==='"')quoted=false;
-   else field+=ch;
-  }else{
-   if(ch==='"'&&field.length===0)quoted=true;
-   else if(ch===delimiter){row.push(field);field=''}
-   else if(ch==='\n'||ch==='\r'){
-    if(ch==='\r'&&input[i+1]==='\n')i++;
-    row.push(field);out.push(row);row=[];field='';
-   }else field+=ch;
-  }
+  if(quoted){if(ch==='"'&&input[i+1]==='"'){field+='"';i++;}else if(ch==='"'){quoted=false;closed=true;}else field+=ch;}
+  else if(ch===delimiter)pushField();
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&input[i+1]==='\n')i++;pushRow();}
+  else if(closed)throw Error('Unexpected text after a quoted CSV field.');
+  else if(ch==='"'){if(field.length)throw Error('Unexpected quote in CSV field.');quoted=true;}
+  else field+=ch;
+  if(field.length>DP_CELL_LIMIT)throw Error('CSV cell exceeds 12,000 characters.');
  }
- if(quoted)throw new Error('CSV has an unfinished quoted value. Please correct the file and try again.');
- row.push(field);
- if(row.some(v=>String(v).trim()!=='')||out.length===0)out.push(row);
- return out;
+ if(quoted)throw Error('CSV has an unfinished quoted value.');
+ if(row.length||field.length||closed||!out.length)pushRow();
+ dpValidateMatrix(out);return out;
 }
 function loadMatrix(matrix,name='Uploaded data'){
  if(window.dpWorkspaceGuard&&!window.dpWorkspaceGuard.allowImport())throw Error('Open My Workspaces and create a new workspace before uploading another dataset.');
- if(!Array.isArray(matrix))throw new Error('This file could not be read as a table. Try saving it as CSV and uploading it again.');
+ dpValidateMatrix(matrix);
  const usable=matrix.filter(r=>Array.isArray(r)&&r.some(v=>String(v??'').trim()!==''));
  if(usable.length<2)throw new Error('The file needs a header row and at least one record. Check that the first row contains column names.');
  const maxCols=Math.max(0,...usable.map(r=>r.length));
- const rawHeaders=Array.from({length:maxCols},(_,i)=>String(usable[0][i]??'').replace(/^\uFEFF/,'').trim()||`Column ${i+1}`);
+ const rawHeaders=Array.from({length:maxCols},(_,i)=>dpSafeHeader(String(usable[0][i]??'').replace(/^\uFEFF/,''))||`Column ${i+1}`);
  const uniqueHeaders=[],seen=new Map();
  for(const raw of rawHeaders){let h=raw, n=1;while(seen.has(h.toLowerCase())){n++;h=`${raw} (${n})`}seen.set(h.toLowerCase(),true);uniqueHeaders.push(h)}
  const excluded=new Set(AUDIT_COLUMNS.map(h=>h.toLowerCase()));
- const keepIndexes=uniqueHeaders.map((h,i)=>({h,i})).filter(x=>!excluded.has(x.h.toLowerCase()));
+ const keepIndexes=uniqueHeaders.map((h,i)=>({h:excluded.has(h.toLowerCase())?h+' (source)':h,i}));
+ if(new Set(keepIndexes.map(x=>x.h.toLowerCase())).size!==keepIndexes.length)throw Error('Conflicting audit/source column names. Rename the columns before upload.');
  if(!keepIndexes.length)throw new Error('No source columns were found. Check the header row and try again.');
  const imported=[];
  for(const cells of usable.slice(1)){
-  const obj={};keepIndexes.forEach(({h,i})=>{obj[h]=scrubSensitivePaymentValue(h,cells[i])});
+  const obj=Object.fromEntries(keepIndexes.map(({h,i})=>[h,scrubSensitivePaymentValue(h,cells[i])]));
   if(Object.values(obj).some(v=>String(v).trim()!==''))imported.push(obj);
  }
  if(!imported.length)throw new Error('No record rows were found below the header row. Add at least one record and try again.');
@@ -5143,7 +5200,7 @@ function loadMatrix(matrix,name='Uploaded data'){
  render();clearChat();addAssistantMessage(`Loaded **${rows.length} records** from **${escapeHTML(datasetName)}**. Infinity DataLab is checking possible matches across contact details, names, addresses, services, IDs, and source systems. Review the flagged records before making changes.`,false);
  showToast(`Loaded ${rows.length} records successfully.`);
 }
-function loadSheetJS(){return new Promise(resolve=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=resolve;s.onerror=resolve;document.head.appendChild(s)})}
+
 // One reset path for the header and homepage: no sample rows are loaded again.
 function clearWorkspace(event){
  if(window.dpWorkspaceGuard&&dpStandaloneTechRows===null){if(event){event.preventDefault();event.stopPropagation();}return window.dpWorkspaceGuard.leave();}
@@ -5177,7 +5234,7 @@ function clearWorkspace(event){
 $('downloadSampleBtn').addEventListener('click',downloadSample);
 $('resetBtn').addEventListener('click',clearWorkspace);
 $('homeClearBtn').addEventListener('click',clearWorkspace);
-$('chartColumnSelect').addEventListener('change',renderChart);$('viewAllBtn').addEventListener('click',()=>renderView('data'));$('qualityViewBtn').addEventListener('click',()=>renderView('quality'));$('cleanBtn').addEventListener('click',cleanFormatting);$('tableCleanBtn').addEventListener('click',cleanFormatting);$('tableRemoveExactBtn').addEventListener('click',()=>{if(confirm('Remove rows that match another row across every column after trimming spaces and ignoring letter case? Records that only share an address or contact detail will not be removed.'))removeExactDuplicates()});$('qualityCleanBtn').addEventListener('click',cleanFormatting);$('freshnessDays').addEventListener('change',e=>{
+$('chartColumnSelect').addEventListener('change',renderChart);$('viewAllBtn').addEventListener('click',()=>renderView('data'));$('qualityViewBtn').addEventListener('click',()=>renderView('quality'));$('cleanBtn').addEventListener('click',cleanFormatting);$('tableCleanBtn').addEventListener('click',cleanFormatting);$('tableRemoveExactBtn').addEventListener('click',()=>{if(confirm('Remove rows that match another row across every column exactly, including case and whitespace? Records that only share an address or contact detail will not be removed.'))removeExactDuplicates()});$('qualityCleanBtn').addEventListener('click',cleanFormatting);$('freshnessDays').addEventListener('change',e=>{
  const updated=Number(e.target.value)||180;if(reviewDecisions.size){logReopenedReviews('Reopened after date freshness threshold changed');reviewDecisions.clear()}freshnessWindow=updated;reviewedRows.clear();render();showToast(`Date checks updated: activity older than ${freshnessWindow} days is flagged for verification.`);
 });
 $('openDateAlerts').addEventListener('click',()=>{selectLeadSheet('review',{clearSearch:true});$('matchTypeFilter').value='date';matchTypeFilter='date';renderFullTable();renderView('data')});
@@ -5206,7 +5263,7 @@ $('sheetQuickActions').addEventListener('click',e=>{
 });
 ['matchTypeFilter','reviewStatusFilter','qualityFilter'].forEach(id=>$(id).addEventListener('change',()=>{matchTypeFilter=$('matchTypeFilter').value;reviewStatusFilter=$('reviewStatusFilter').value;page=0;renderFullTable()}));
 $('clearTabFiltersBtn').addEventListener('click',()=>{matchTypeFilter='all';reviewStatusFilter='all';$('matchTypeFilter').value='all';$('reviewStatusFilter').value='all';$('tableSearch').value='';$('tableColumnFilter').value='';page=0;renderFullTable();showToast('Filters cleared. You are seeing the full list for this tab.')});
-$('markVisibleReviewedBtn').addEventListener('click',()=>{if(activeDataSheet!=='review')return;const visible=filteredRows();let added=0;visible.forEach(r=>{const i=rows.indexOf(r);if(i>=0&&!reviewedRows.has(i)){reviewedRows.add(i);added++}});renderFullTable();renderPreview();showToast(added?`Marked ${added} record(s) as checked. Match flags remain in place.`:'These visible records were already checked.')});
+$('markVisibleReviewedBtn').addEventListener('click',()=>{if(activeDataSheet!=='review')return;const visible=filteredRows();let added=0;const candidates=visible.map(r=>rows.indexOf(r)).filter(i=>canCheckRecord(i)&&!reviewedRows.has(i));if(!candidates.length){showToast('No eligible unchecked records; resolve open match pairs first.');return;}if(!confirm('Mark '+candidates.length+' eligible records across all filtered pages as checked?'))return;candidates.forEach(i=>{reviewedRows.add(i);added++});renderFullTable();renderPreview();showToast(added?`Marked ${added} record(s) as checked. Match flags remain in place.`:'These visible records were already checked.')});
 $('reviewNextBtn').addEventListener('click',()=>{if(activeDataSheet!=='review'){selectLeadSheet('review',{clearSearch:true})}const candidates=rowsForSheet('review').map(r=>rows.indexOf(r)).filter(i=>i>=0&&(matchTypeFilter==='date'?dateFlagsFor(i).length:matchTypeFilter==='all'?hasReviewFlags(i):(latestAudit.flagsByIndex[i]||[]).some(f=>flagMatchesType(f,matchTypeFilter)))&&!reviewedRows.has(i));if(!candidates.length){showToast('No unchecked leads match this filter. Try another match type or show all review statuses.');return}const i=candidates[0];reviewStatusFilter='unchecked';$('reviewStatusFilter').value='unchecked';$('tableSearch').value='';page=Math.floor(candidates.indexOf(i)/pageSize);renderFullTable();openLeadDetail(i)});
 $('cleanBtn').title='Trim whitespace and normalize select fields. No records will be merged.';$('prevPageBtn').addEventListener('click',()=>{page=Math.max(0,page-1);renderFullTable()});$('nextPageBtn').addEventListener('click',()=>{page++;renderFullTable()});$('tableSearch').addEventListener('input',()=>{page=0;renderFullTable()});$('tableColumnFilter').addEventListener('change',()=>{page=0;renderFullTable()});$('chatForm').addEventListener('submit',e=>{e.preventDefault();let q=$('chatInput').value;$('chatInput').value='';ask(q)});document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.query)));
 // Clickable summary cards open the relevant list or check page.
@@ -5283,7 +5340,7 @@ const dropZone=$('guideStepOne');
 ['dragleave','dragend'].forEach(eventName=>dropZone.addEventListener(eventName,e=>{if(eventName==='dragleave'&&dropZone.contains(e.relatedTarget))return;dropZone.classList.remove('is-dragover')}));
 dropZone.addEventListener('drop',e=>{
  e.preventDefault();dropZone.classList.remove('is-dragover');const files=e.dataTransfer?.files;if(!files?.length)return;
- const f=files[0];if(!/\.(csv|tsv|txt|xlsx|xls)$/i.test(f.name)){showToast('Please choose a CSV or Excel file.');return}
+ const f=files[0];if(!/\.(csv|tsv|txt)$/i.test(f.name)){showToast('Please choose a CSV file.');return}
  try{const transfer=new DataTransfer();transfer.items.add(f);$('fileInput').files=transfer.files;$('fileInput').dispatchEvent(new Event('change',{bubbles:true}));}
  catch(err){showToast('Use Upload my file to select this file.')}
 });
@@ -5298,10 +5355,12 @@ $('advancedFiltersToggle').addEventListener('click',()=>{
 // Audit notes/flags are generated analysis, not evidence that source fields changed.
 let resultsMode='ready',resultsSearchTerm='',resultsStatus='all',resultsPage=0,resultsEventFilter='all';
 function getReadyResultEntries(){
-const quality=getDataQualityIssueIndexes();
+if(latestAudit.customLimits?.length)return [];
+ const quality=getDataQualityIssueIndexes();
  return rows.map((row,index)=>({row,index})).filter(({row,index})=>!hasReviewFlags(index)&&!quality.has(index)&&!outdatedFields(row).size&&!getVerificationFlags(index).some(f=>f.priority!=='related')&&!verificationDataForRow(index).fields.some(f=>f.manual?.status==='needs_confirmation')); 
 }
 function resultCurrentStatus(row,index,qualityIndexes){
+ if(latestAudit.customLimits?.length)return {label:'Audit incomplete',cls:'review'};
  if(outdatedFields(row).size)return {label:'Outdated',cls:'outdated'};
  if(dateFlagsFor(index).length)return {label:dateFlagsFor(index).some(f=>f.status==='potentially_outdated')?'Possible outdated':'Date check',cls:'review'};
  if((latestAudit.flagsByIndex[index]||[]).length||getVerificationFlags(index).some(f=>f.priority!=='related'))return {label:'Needs review',cls:'review'};
@@ -5351,7 +5410,7 @@ function formatResultDate(v){
  const raw=String(v).trim();
  const legacy=raw.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2})\s+UTC$/i);
  const d=new Date(legacy?legacy[1]+'T'+legacy[2]+'Z':raw);
- return Number.isNaN(d.getTime())?raw:easternReviewFormatter.format(d);
+ return Number.isNaN(d.getTime())?'Invalid timestamp':easternReviewFormatter.format(d);
 }
 function setResultPager(total){
  const pages=Math.max(1,Math.ceil(total/25));
@@ -5534,7 +5593,7 @@ function renderAllRecords(){
  setText('recordsPageLabel',`${recordsPage+1} / ${pages}`);
  $('recordsPrevious').disabled=recordsPage===0;
  $('recordsNext').disabled=recordsPage===pages-1;
- if(!rows.length){grid.innerHTML='<div class="records-empty"><strong>No records loaded</strong>Upload a CSV or Excel file, or click Try sample to begin.</div>';inspector.innerHTML='<div class="records-inspector-empty"><b>Choose a record</b>After loading data, select a row to see all details here.</div>';return}
+ if(!rows.length){grid.innerHTML='<div class="records-empty"><strong>No records loaded</strong>Upload a CSV file, or click Try sample to begin.</div>';inspector.innerHTML='<div class="records-inspector-empty"><b>Choose a record</b>After loading data, select a row to see all details here.</div>';return}
  if(!count){grid.innerHTML='<div class="records-empty"><strong>No matching records</strong>Try clearing the search or choosing another filter.</div>';renderAllRecordsInspector();return}
  const pageEntries=matches.slice(recordsPage*recordsPageSize,(recordsPage+1)*recordsPageSize);
  const heading='<thead><tr><th class="records-first-col">Record · open overview</th>'+dataHeaders.map(h=>`<th><button type="button" data-records-sort="${escapeHTML(h)}" title="Sort by ${escapeHTML(h)}">${escapeHTML(h)}${recordsSortField===h?(recordsSortDirection===1?' ↑':' ↓'):''}</button></th>`).join('')+'</tr></thead>';
@@ -5653,7 +5712,7 @@ $('recordsExportAll').addEventListener('click',()=>downloadCSV(rows,'datalab_all
 
 // Accessible workflow step buttons: a real interaction without bypassing the upload gate.
 const dpFlowHelpText={
-  '1':'Upload a CSV or Excel file. The file is checked in your browser before the workspace unlocks.',
+  '1':'Upload a CSV file. The file is checked in your browser before the workspace unlocks.',
   '2':'Infinity DataLab flags potential duplicates and data issues using its configured audit rules. No records are merged automatically.',
   '3':'Compare possible matches, verify source details, and record your review decision.',
   '4':'Update shared fields across selected related records, after confirming the values and affected records.'
@@ -5672,7 +5731,7 @@ function dpChooseUploadWorkflow(mode){
  const tech=dpUploadWorkflow==='technicians',sales=dpUploadWorkflow==='sales';document.body.classList.toggle('dp-technician-choice',tech);document.body.classList.toggle('dp-sales-choice',sales);
  document.querySelectorAll('[data-workflow]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.workflow===dpUploadWorkflow)));
  $('dpModeUploadTitle').textContent=tech?'Upload appointment data':sales?'Upload subscription sales data':'Upload your data';
- $('dpModeUploadCopy').textContent=tech?'Choose a CSV or Excel service report to view appointments.':sales?'Choose a CSV or Excel subscription report to view sales by employee.':'Choose a CSV or Excel file to get started.';
+ $('dpModeUploadCopy').textContent=tech?'Choose a CSV service report to view appointments.':sales?'Choose a CSV subscription report to view sales by employee.':'Choose a CSV file to get started.';
 }
 document.querySelectorAll('[data-workflow]').forEach(b=>b.addEventListener('click',()=>dpChooseUploadWorkflow(b.dataset.workflow)));
 const dpLandingDrop=$('dpLandingDrop');
@@ -5690,7 +5749,7 @@ for(const name of ['dragleave','dragend'])dpLandingDrop.addEventListener(name,ev
 dpLandingDrop.addEventListener('drop',event=>{
  event.preventDefault();event.stopPropagation();dpLandingDrop.classList.remove('is-dragging');
  const file=event.dataTransfer?.files?.[0];if(!file)return;
- if(!/\.(csv|tsv|txt|xlsx|xls)$/i.test(file.name)){showToast('Please choose a CSV or Excel file.');return;}
+ if(!/\.(csv|tsv|txt)$/i.test(file.name)){showToast('Please choose a CSV file.');return;}
  importFileWithProgress(file);
 });
 
@@ -5886,7 +5945,7 @@ document.addEventListener('click',event=>{
  <section class="dp-help-dialog" role="dialog" aria-modal="true" aria-labelledby="dpHelpTitle" tabindex="-1">
   <div class="dp-help-head"><div><small>SIMPLE 3-STEP GUIDE</small><h2 id="dpHelpTitle">You can do this, one step at a time.</h2><p>No formulas or technical skills needed. Your original customer file isn't changed automatically.</p></div><button class="dp-help-close" id="dpHelpClose" type="button" aria-label="Close help">×</button></div>
   <div class="dp-help-items">
-   <div class="dp-help-item"><span class="dp-help-num">1</span><div><strong>Add your customer list</strong><p>Upload a CSV or Excel file. If you're just exploring, click Try sample on the home page.</p></div></div>
+   <div class="dp-help-item"><span class="dp-help-num">1</span><div><strong>Add your customer list</strong><p>Upload a CSV file. If you're just exploring, click Try sample on the home page.</p></div></div>
    <div class="dp-help-item"><span class="dp-help-num">2</span><div><strong>Check the flagged records</strong><p>Open Review records. Each card shows the customer, details that matter, and a clear button to fix the record. A flag is a suggestion to check, not a confirmed duplicate.</p></div></div>
    <div class="dp-help-item"><span class="dp-help-num">3</span><div><strong>Save your reviewed file</strong><p>Confirm changes against a reliable source, save with a reason, then download the updated results. Changes aren't sent back to your CRM.</p></div></div>
   </div>
@@ -5969,7 +6028,7 @@ document.addEventListener('click',event=>{
    const total=rows.length;
    const todo=rows.reduce((count,row,index)=>count+(hasReviewFlags(index)&&!reviewedRows.has(index)?1:0),0);
    const gaps=total?getDataQualityIssueIndexes().size:0;
-   let step=1,title='1. Add your customer list',desc='Upload a CSV or Excel file. Or choose Try sample to practice.',button='Choose a file →',action='upload';
+   let step=1,title='1. Add your customer list',desc='Upload a CSV file. Or choose Try sample to practice.',button='Choose a file →',action='upload';
    if(total&&todo){step=2;title='2. Review '+todo+' flagged '+(todo===1?'record':'records');desc='Open a flagged record, compare the details, and correct only what you can confirm.',button='Review flagged records →';action='review'}
    else if(total&&gaps){step=2;title='2. Check '+gaps+' incomplete '+(gaps===1?'record':'records');desc='Some records have missing or invalid details. Confirm the information before downloading.',button='Check details →';action='review'}
    else if(total){step=3;title='3. Save your reviewed results';desc='Your records are ready for the final check. Download a copy to keep your changes.',button='View downloads →';action='results'}
@@ -6070,11 +6129,11 @@ document.addEventListener('click',event=>{
    simple.querySelectorAll('.save-review-decision-btn').forEach(button=>button.addEventListener('click',()=>{
     const form=button.closest('.pair-review-form'),pairKey=form?.dataset.pairKey,decision=form?.querySelector('.review-decision-select')?.value;
     if(!pairKey||!decision){showToast('Choose an outcome before saving.');return}
-    const [rowA,rowB]=pairKey.split('|').map(Number),previous=reviewDecisions.get(pairKey)||{},reviewer=form.querySelector('.reviewer-input').value.trim(),note=form.querySelector('.review-note-input').value.trim(),reviewedAt=new Date().toISOString();
+    const [rowA,rowB]=pairKey.split('|').map(Number),previous=reviewDecisions.get(pairKey)||{},reviewer=form.querySelector('.reviewer-input').value.trim(),note=scrubSensitivePaymentValue('note',form.querySelector('.review-note-input').value.trim()),reviewedAt=new Date().toISOString();
     const matchReasons=[...new Set([...(latestAudit.flagsByIndex[rowA]||[]).filter(f=>f.otherIndex===rowB).map(f=>f.label),...(latestAudit.flagsByIndex[rowB]||[]).filter(f=>f.otherIndex===rowA).map(f=>f.label)])];
     const entry={rowA,rowB,decision,previousDecision:previous.decision||'',reviewer,note,reviewedAt,matchReasons};
-    reviewDecisions.set(pairKey,entry);reviewHistory.push({pairKey,leadA:recordLabelForIndex(rowA),leadB:recordLabelForIndex(rowB),...entry});reviewedRows.add(rowA);reviewedRows.add(rowB);
-    render();drawCards();showToast('Review decision saved for both records.');
+    reviewDecisions.set(pairKey,entry);reviewHistory.push({pairKey,leadA:recordLabelForIndex(rowA),leadB:recordLabelForIndex(rowB),...entry});reviewedRows.delete(rowA);reviewedRows.delete(rowB);
+    render();drawCards();showToast('Decision saved. Check each record after resolving all its match pairs.');
    }));
   }
   function drawCards(){
@@ -6119,7 +6178,7 @@ document.addEventListener('click',event=>{
     const before=dpSingleResults();
     const currentPosition=before.findIndex(r=>r===rows[i]);
     const next= currentPosition>=0 ? before[currentPosition+1] : null;
-    reviewedRows.add(i);
+    if(!canCheckRecord(i)){showToast('Resolve every outstanding match pair before checking this record.');return;}reviewedRows.add(i);
     if(next)dpSingleSelectedKey=rowKey(next);
     render();drawCards();
     if(next){
@@ -6228,7 +6287,7 @@ function dpRelatedSave(){
   for(const c of actual){
    const prior=verificationRecord(row,c.field);
    if(prior){const event={...prior,previousStatus:prior.status,status:'needs_confirmation',note:'Related-record update: reverify this shared field.',at};verificationHistory.push(event);verificationState.set(verificationKey(row,c.field),event)}
-   trackFieldChange(row,c.field,c.before,c.after,'related group update',reviewer,reason);row[c.field]=c.after;
+   trackFieldChange(row,c.field,c.before,c.after,'related group update',reviewer,reason);row[c.field]=scrubSensitivePaymentValue(c.field,c.after);
   }
  }
  // Review decisions involving any affected row must be made again; preserve history.
@@ -6346,14 +6405,15 @@ dpResetRuleForm();dpRenderRules();
 </script>
 
 <script id="dp-target-storage-script">
+let dpReportDatasetScope='';
+async function dpDatasetSignature(text){const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');}
 function dpTargetStorage(kind){
  const key='infinity-datalab-targets-v1-__DATALAB_ACCOUNT_SCOPE__-'+kind;let maps=new Map();
  function decode(data){if(!Array.isArray(data)||data.length>2000)throw Error('Invalid target file');const out=new Map();for(const entry of data){if(!Array.isArray(entry)||typeof entry[0]!=='string'||entry[0].length>3000||!Array.isArray(entry[1])||entry[1].length>10000)throw Error('Invalid target scope');const m=new Map();for(const [name,n] of entry[1]){if(typeof name!=='string'||name.length>300||!Number.isSafeInteger(n)||n<1||n>1000000000)throw Error('Invalid target value');m.set(name,n);}out.set(entry[0],m);}return out;}
  function serial(){return [...maps].filter(([,m])=>m.size).map(([k,m])=>[k,[...m]]);}
- try{maps=decode(JSON.parse(localStorage.getItem(key)||'[]'));}catch{}
- function save(){try{localStorage.setItem(key,JSON.stringify(serial()));return true;}catch{return false;}}
+ function save(){return true;} // Session memory only; explicitly export target JSON to retain it.
  function get(k){if(!maps.has(k))maps.set(k,new Map());return maps.get(k);}
- function bind(prefix,refresh){const notice=document.getElementById(prefix+'TargetStorage');const update=ok=>notice.textContent=ok?'Targets are saved in this browser by dataset filename and reporting scope, including employee names. Export to back them up; use a trusted device.':'Browser storage unavailable. Export targets before closing the page.';update(save());
+ function bind(prefix,refresh){const notice=document.getElementById(prefix+'TargetStorage');const update=ok=>notice.textContent=ok?'Targets are held only in this page. Export the target file to retain them; it includes employee names.':'Browser storage unavailable. Export targets before closing the page.';update(save());
  document.getElementById(prefix+'TargetExport').addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({version:1,module:kind,targets:serial()},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='infinity-datalab-'+kind+'-targets.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
  const input=document.getElementById(prefix+'TargetImportFile');document.getElementById(prefix+'TargetImport').addEventListener('click',()=>input.click());input.addEventListener('change',async()=>{const file=input.files?.[0];input.value='';if(!file)return;try{if(file.size>2000000)throw Error('Target file too large');const data=JSON.parse(await file.text());if(data.version!==1||data.module!==kind)throw Error('Wrong target file for this module');const imported=decode(data.targets);for(const [k,m] of imported){const dest=get(k);for(const [name,n] of m)dest.set(name,n);}update(save());refresh();}catch(e){notice.textContent='Could not import targets: '+e.message;}});
  return ()=>update(save());}
@@ -6373,7 +6433,7 @@ function dpTargetStorage(kind){
  function options(node,items,value){node.replaceChildren();for(const [v,label] of items){const o=document.createElement('option');o.value=v;o.textContent=label;node.append(o);}node.value=value;}
  function sourceValue(r,h){return h?clean(r[h]):'';}
  function techName(r,h){const v=sourceValue(r,h);return /[\p{L}\p{N}]/u.test(v)&&!/^(?:not assigned|unassigned|not available|unknown employee)$/i.test(v)?v:'';}
- function scopeKey(){return JSON.stringify([dpStandaloneReportMode==='technicians'?dpStandaloneTechName:datasetName,el('tpTech').value,el('tpDate').value,el('tpFrom').value,el('tpTo').value,el('tpStatus').value,el('tpStatusFilter').value,el('tpJobId').value]);}
+ function scopeKey(){return JSON.stringify([dpReportDatasetScope||datasetName,el('tpTech').value,el('tpDate').value,el('tpFrom').value,el('tpTo').value,el('tpStatus').value,el('tpStatusFilter').value,el('tpJobId').value]);}
  function getTargets(){return targetStore.get(scopeKey());}
  function statusOptions(reset){const h=el('tpStatus').value,old=el('tpStatusFilter').value;const vals=new Map();if(h)for(const r of source||[]){const v=sourceValue(r,h);if(v&&!vals.has(norm(v)))vals.set(norm(v),v);}
   const hasComplete=[...vals.keys()].some(v=>completed.has(v));const items=[['all','All statuses / records']];if(hasComplete)items.push(['complete','Completed only']);for(const [k,v] of [...vals].sort((a,b)=>a[1].localeCompare(b[1])))items.push(['value:'+k,v]);
@@ -6462,7 +6522,7 @@ for(const [k,v] of roster){const t=v.roles.size===1?[...v.roles][0]:'unknown';if
 if(seller&&!invalid)for(const [i,r] of (source||[]).entries()){const st=norm(val(r,status));if(filter==='sold'&&!sold.has(st)||filter.startsWith('v:')&&st!==filter.slice(2))continue;if(date&&(from||to)){const d=parseAuditDate(val(r,date));if(!Number.isFinite(d)){badDate++;continue;}const dk=new Date(d).toISOString().slice(0,10);if(from&&dk<from||to&&dk>to)continue;}const raw=val(r,id);if(id&&!raw){missingId++;continue;}const subscription=id?raw:String(i);const p=person(r);if(!subs.has(subscription))subs.set(subscription,{sellers:new Set(),plan:val(r,plan)||'Unspecified plan'});else repeat++;if(p)subs.get(subscription).sellers.add(p.k);}
 let total=0;for(const sub of subs.values()){let g=null;if(sub.sellers.size===1)g=gs.get([...sub.sellers][0]);else if(sub.sellers.size===0)missing++;else conflicting++;if(teamFilter!=='all'&&!g)continue;total++;if(g){g.count++;if(g.t==='unknown')unknownRole++;}const pk=norm(sub.plan);if(!plans.has(pk))plans.set(pk,{name:sub.plan,count:0});plans.get(pk).count++;}
 return {groups:[...gs.values()].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)),plans:[...plans.values()],total,missing,conflicting,roleConflicts,unknownRole,missingId,badDate,repeat,seller,second,role,plan,date,status,id,filter,teamFilter,from,to,invalid};}
-function scope(){const p=report;return JSON.stringify([dpStandaloneReportMode==='sales'?dpStandaloneTechName:datasetName,p.seller,p.second,p.role,p.date,p.id,p.status,p.filter,p.from,p.to,el('RoleTags').checked]);}
+function scope(){const p=report;return JSON.stringify([dpReportDatasetScope||datasetName,p.seller,p.second,p.role,p.date,p.id,p.status,p.filter,p.from,p.to,el('RoleTags').checked]);}
 function targetMap(){return targetStore.get(scope());}
 function bars(id,arr){const box=el(id);box.replaceChildren();const sorted=[...arr].sort((a,b)=>b.count-a.count);if(!sorted.length){box.textContent='No matching subscriptions.';return;}const max=sorted[0].count||1;for(const x of sorted){const row=document.createElement('div');row.className='tp-bar';const name=document.createElement('span');name.textContent=x.name;const b=document.createElement('b');b.textContent=fmt(x.count);const track=document.createElement('div');track.className='tp-progress';const fill=document.createElement('i');fill.style.width=100*x.count/max+'%';track.append(fill);row.append(name,b,track);box.append(row);}}
 function achievement(){let count=0,total=0;const ts=targetMap();for(const g of report.groups){const t=ts.get(g.k);if(t){total+=t;count+=g.count;}}el('Achievement').textContent=total&&!report.invalid?fmt(Math.round(count/total*100))+'%':'—';}
@@ -6488,14 +6548,14 @@ const saveTargets=targetStore.bind('sp',()=>{if(report)render();});
  const panel=document.createElement('section');panel.id='wpSavePanel';panel.setAttribute('aria-label','Workspace saving');panel.innerHTML='<div class="wp-save-main"><strong>My Workspaces</strong><span id="wpStatus" role="status" aria-live="polite">Checking access…</span></div><div class="wp-save-actions"><input id="wpName" maxlength="160" placeholder="Workspace name" aria-label="Workspace name"><button id="wpSave" type="button">Enable auto-save</button><button id="wpBack" type="button">My dashboard</button></div><p id="wpInfo">Saving stores your sanitized CRM records and review history on the hosting server. Leave auto-save off for browser-only processing.</p>';
  document.body.append(panel);const el=id=>document.getElementById(id);let id=null,revision=0,enabled=false,loading=true,inflight=null,last='',lastName='',conflict=false,allowLeave=false,observedRows=null,account=null;let pendingTimer=null;
  function status(s,error=false){el('wpStatus').textContent=s;el('wpStatus').className=error?'wp-error':'';}
- async function api(url,data){const r=await fetch(url,data===undefined?{headers:{'X-DataLab-Account':'__DATALAB_ACCOUNT_SCOPE__'}}:{method:'POST',headers:{'Content-Type':'application/json','X-DataLab-Account':'__DATALAB_ACCOUNT_SCOPE__'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok){const e=Error(j.error||'Unable to save.');e.status=r.status;throw e;}return j;}
+ async function api(url,data){const r=await fetch(url,data===undefined?{headers:{'X-DataLab-Account':'__DATALAB_ACCOUNT_SCOPE__'}}:{method:'POST',headers:{'Content-Type':'application/json','X-DataLab-Account':'__DATALAB_ACCOUNT_SCOPE__'},body:JSON.stringify(data)});let j;try{j=await r.json();}catch{const e=Error(r.status===413?'Saved workspace exceeds the size limit. Split or export the dataset.':'Server returned an invalid response ('+r.status+').');e.status=r.status;throw e;}if(!r.ok){const e=Error(j.error||'Unable to save.');e.status=r.status;throw e;}return j;}
  const viewMap={homeView:'home',overviewView:'overview',dataView:'data',recordsView:'records',leadOverviewView:'lead',qualityView:'quality',verificationView:'verification',resultsView:'results',ruleBuilderView:'rules'};
  function sourceRow(r){return Object.fromEntries(dataHeaders.map(h=>[h,scrubSensitivePaymentValue(h,r[h])]))}
  function snapshot(){return {version:1,datasetName,rows:rows.map(sourceRow),originalRows:originalRows.map(sourceRow),dataHeaders:[...dataHeaders],keys:rows.map(rowKey),rowKeySequence,reviewedRows:[...reviewedRows],reviewDecisions:[...reviewDecisions],reviewHistory,fieldChanges,fieldStatuses:[...fieldStatuses].map(([k,v])=>[k,[...v]]),verificationState:[...verificationState],verificationHistory,dpSavedEdits,removedExactRows,auditRuleConfig,dpRuleDraft,reviewWindow,freshnessWindow,requireCardOnFile,dpScanMeasurement,dpManualMinutesPerRecord,sortKey,sortDir,activeDataSheet,matchTypeFilter,reviewStatusFilter,selected:window.dpWorkspaceSelection?.get()||null,leadOverviewKey,view:viewMap[document.querySelector('.section-view.active')?.id]||'overview'};}
  function serialize(){return JSON.stringify(snapshot());}
  function name(){return el('wpName').value.trim().slice(0,160)||datasetName.slice(0,160)||'Untitled workspace';}
  function updateControls(){el('wpSave').disabled=loading||!rows.length||conflict||dpStandaloneTechRows!==null;el('wpName').disabled=loading||!rows.length||conflict;el('wpSave').textContent=enabled?'Save now':'Enable auto-save';if(observedRows!==originalRows&&!id){observedRows=originalRows;if(rows.length)el('wpName').value=datasetName.slice(0,160);}}
- async function save(force=false){if(loading||!enabled||conflict||!rows.length||dpStandaloneTechRows!==null||processingBusy)return false;if(inflight){await inflight;return force?save(false):true;}const raw=serialize(),n=name();if(raw===last&&n===lastName)return true;status('Saving changes…');inflight=(async()=>{try{const result=await api('/api/workspaces/save',{id,revision,name:n,snapshot:JSON.parse(raw)});id=result.id;revision=result.revision;last=raw;lastName=n;try{const url=new URL(location.href);url.searchParams.delete('new');url.searchParams.set('workspace',id);history.replaceState(history.state,'',url);}catch{}status('Saved · '+new Date(result.updated).toLocaleTimeString());return true;}catch(e){if(e.status===409||e.status===401){conflict=true;updateControls();}status(e.message+' Export before leaving.',true);return false;}finally{inflight=null;}})();return inflight;}
+ async function save(force=false){if(loading||!enabled||conflict||!rows.length||dpStandaloneTechRows!==null||processingBusy)return false;if(inflight){const ok=await inflight;return force?save(false):ok;}const raw=serialize(),n=name();if(new TextEncoder().encode(raw).byteLength>3_490_000){status('Workspace exceeds the 3.5 MB save limit. Export or split your CSV.',true);return false;}if(raw===last&&n===lastName)return true;status('Saving changes…');inflight=(async()=>{try{const result=await api('/api/workspaces/save',{id,revision,name:n,snapshot:JSON.parse(raw)});id=result.id;revision=result.revision;last=raw;lastName=n;try{const url=new URL(location.href);url.searchParams.delete('new');url.searchParams.set('workspace',id);history.replaceState(history.state,'',url);}catch{}status('Saved · '+new Date(result.updated).toLocaleTimeString());return true;}catch(e){if(e.status===409||e.status===401){conflict=true;updateControls();}status(e.message+' Export before leaving.',true);return false;}finally{inflight=null;}})();return inflight;}
  function restore(w){const s=w.payload;if(w.archived||s.version!==1)throw Error('This workspace cannot be opened. Restore it from My Workspaces.');if(s.rows.length!==s.keys.length)throw Error('Workspace snapshot is invalid.');resetFieldTracking();rows=s.rows.map((r,i)=>{const copy={...r};copy[ROW_KEY]=s.keys[i];return copy;});originalRows=s.originalRows;dataHeaders=s.dataHeaders;headers=[...dataHeaders];datasetName=s.datasetName;rowKeySequence=s.rowKeySequence||0;reviewedRows=new Set(s.reviewedRows);reviewDecisions=new Map(s.reviewDecisions);reviewHistory=s.reviewHistory||[];fieldChanges=s.fieldChanges||[];fieldStatuses=new Map((s.fieldStatuses||[]).map(([k,v])=>[k,new Set(v)]));verificationState=new Map(s.verificationState||[]);verificationHistory=s.verificationHistory||[];dpSavedEdits=s.dpSavedEdits||[];removedExactRows=s.removedExactRows||[];auditRuleConfig=dpSanitizeRuleConfig(s.auditRuleConfig);dpRuleDraft=dpSanitizeRuleConfig(s.dpRuleDraft||s.auditRuleConfig);dpRuleDraftRevision++;dpInvalidateRulePreview();reviewWindow=s.reviewWindow||30;freshnessWindow=s.freshnessWindow||180;requireCardOnFile=!!s.requireCardOnFile;dpScanMeasurement=s.dpScanMeasurement;dpManualMinutesPerRecord=s.dpManualMinutesPerRecord||1.5;sortKey=s.sortKey||'';sortDir=s.sortDir||1;activeDataSheet=s.activeDataSheet||'all';matchTypeFilter=s.matchTypeFilter||'all';reviewStatusFilter=s.reviewStatusFilter||'all';leadOverviewKey=s.leadOverviewKey||null;for(const [field,v] of [['matchTypeFilter',matchTypeFilter],['reviewStatusFilter',reviewStatusFilter],['reviewWindowDays',reviewWindow],['freshnessDays',freshnessWindow]])if(el(field))el(field).value=String(v);window.dpWorkspaceSelection?.set(s.selected);render();renderView(Object.values(viewMap).includes(s.view)?s.view:'overview');id=w.id;revision=w.revision;enabled=true;observedRows=originalRows;el('wpName').value=w.name;last=serialize();lastName=w.name;status('Saved workspace restored');}
  async function leave(logout=false){if(loading)return;let saved=true;if(rows.length&&enabled){saved=await save(true);if(saved&&serialize()!==last)saved=await save(true);}if(rows.length&&(!enabled||!saved||serialize()!==last||name()!==lastName)&&!confirm('Some changes are not saved to the server. Export first, or leave and discard unsaved changes?'))return;allowLeave=true;if(logout)document.getElementById('dpAuthLogout').submit();else location.href='/dashboard';}
  window.dpWorkspaceGuard={allowImport:()=>!loading&&!conflict&&!rows.length&&!id,leave:()=>leave(false)};

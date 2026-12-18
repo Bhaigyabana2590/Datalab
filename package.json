@@ -1,12 +1,12 @@
 {
   "name": "infinity-datalab",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "description": "Infinity DataLab CRM data audit and review workspace",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
-    "check": "node --check app.js && node --check store.js && node --check workspace-api.js && node --check config.js && node --check setup.js && node --check storage-backend.js && node --check supabase-store.js",
+    "check": "node --check app.js && node --check store.js && node --check workspace-api.js && node --check config.js && node --check setup.js && node --check storage-backend.js && node --check supabase-store.js && node --check snapshot-policy.js && node --check staging-auth.js && node --check api/preview.js",
     "setup": "node setup.js",
     "test": "node --test test/*.test.js"
   },

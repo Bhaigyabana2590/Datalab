@@ -1,5 +1,5 @@
 'use strict';
-const http=require('node:http'), fs=require('node:fs'), path=require('node:path'), crypto=require('node:crypto');
+const http=require('node:http'), fs=require('node:fs'), path=require('node:path'), crypto=require('node:crypto'), net=require('node:net');
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
 const config=require('./config');
 config.load();
@@ -38,7 +38,7 @@ if(allowedEmails.size>100||[...allowedEmails].some(v=>!validEmail(v))){console.e
 if(!otpEnabled){const missing=[!mailKey?'RESEND_API_KEY':'',!mailFrom||/[\r\n]/.test(mailFrom)?'DATALAB_OTP_FROM':''].filter(Boolean);console.warn('Email verification disabled: check '+missing.join(', ')+'. Password login and administrator-created accounts remain available.');delete process.env.RESEND_API_KEY;delete process.env.DATALAB_OTP_FROM;}
 const store=require('./storage-backend'), workspaceApi=require('./workspace-api'), portal=previewPage(read('portal.html'));
 const stagingAuth=require('./staging-auth');
-async function initialize(){await store.seed(username,process.env.DATALAB_ADMIN_NAME||username,'admin');if((await store.user(username))?.role!=='admin')throw Error('Configured administrator must be an admin account.');for(const address of allowedEmails)await store.seed(address,address,'reviewer');}
+async function initialize(){await store.seed(username,process.env.DATALAB_ADMIN_NAME||username,'admin',hash);if((await store.user(username))?.role!=='admin')throw Error('Configured administrator must be an admin account.');await store.initializeAdminHash(username,hash);for(const address of allowedEmails)await store.seed(address,address,'reviewer');}
 async function isAuthorizedEmail(address){return !!(validEmail(address)&&(await store.user(address))?.active);}
 async function accountFor(req){const token=await session(req);const info=token&&await stagingAuth.get(token);if(!info)return null;const account=await store.user(info.account_id);return account?.active?account:null;}
 function accountScope(account){return crypto.createHmac('sha256',Buffer.from(process.env.DATALAB_DATA_KEY,'hex')).update('browser-scope:'+account.id).digest('hex');}
@@ -59,7 +59,7 @@ function useLimit(key,max,windowMs){const now=Date.now();let v=otpLimits.get(key
 async function deliverOtp(email,code,token,purpose='sign-in'){const response=await fetch('https://api.resend.com/emails',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+mailKey,'Content-Type':'application/json','Idempotency-Key':'datalab-otp/'+token},body:JSON.stringify({from:mailFrom,to:[email],subject:'Your Infinity DataLab '+purpose+' code',text:`Your Infinity DataLab verification code is ${code}. It expires in 5 minutes and can be used once. If you did not request this code, you can ignore this message. Never share your code.`}),signal:AbortSignal.timeout(8000)});if(!response.ok){await response.body?.cancel();throw Error('delivery');}await response.body?.cancel();}
 function sweep(){const now=Date.now();for(const [k,v] of challenges)if(v.expires<=now)removeChallenge(k);for(const [k,v] of otpLimits)if(v.until<=now)otpLimits.delete(k);for(const [k,v] of sessions)if(v.expires<now)sessions.delete(k);for(const [k,v] of failures)if(v.until<now)failures.delete(k);totalAttempts=totalAttempts.filter(t=>now-t<15*60000);}
 setInterval(sweep,60000).unref();
-function send(req,res,status,body,type='text/html; charset=utf-8'){res.writeHead(status,{'Content-Type':type});res.end(req.method==='HEAD'?undefined:body);}
+function send(req,res,status,body,type='text/html; charset=utf-8'){if(type.startsWith('text/html')){const nonce=crypto.randomBytes(18).toString('base64');res.setHeader('Content-Security-Policy',csp(nonce));body=body.replace(/<script(?=[\s>])/gi,'<script nonce="'+nonce+'"');}res.writeHead(status,{'Content-Type':type});res.end(req.method==='HEAD'?undefined:body);}
 function redirect(res,to){res.writeHead(303,{Location:to});res.end();}
 function loginPage(req,res,code=200,msg='',mode='password'){
  const step=mode==='verify'?'verify':mode==='email'?'email':'password';
@@ -70,8 +70,9 @@ function loginPage(req,res,code=200,msg='',mode='password'){
  send(req,res,code,login.replace('{{METHODS}}',tabs).replace('{{MESSAGE}}',notice).replace('{{FORM}}',form).replace('{{REGISTER}}',registration));
 }
 async function startSession(req,res,id){if(!(await store.user(id))?.active)return loginPage(req,res,401,'Account unavailable.');const previous=await session(req);if(previous)await stagingAuth.remove(previous);const token=crypto.randomBytes(32).toString('hex');await store.login(id);await stagingAuth.create(token,id,Date.now()+ttl);res.setHeader('Set-Cookie',[cookie(token,ttl/1000),cookie('',0,otpCookie)]);return redirect(res,'/dashboard');}
+function loginSource(req){const forwarded=String(req.headers['x-vercel-forwarded-for']||'').trim();const ip=process.env.DATALAB_VERCEL_PREVIEW==='1'&&net.isIP(forwarded)?forwarded:(req.socket?.remoteAddress||'unknown');return crypto.createHash('sha256').update(ip).digest('hex');}
 function originOK(req){return origins.has(req.headers.origin)&&req.headers['sec-fetch-site']!=='cross-site';}
-async function body(req){if(!(req.headers['content-type']||'').startsWith('application/x-www-form-urlencoded'))throw Error('format');let size=0,chunks=[];for await(const chunk of req){size+=chunk.length;if(size>4096)throw Error('size');chunks.push(chunk);}return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));}
+async function body(req){if(!(req.headers['content-type']||'').startsWith('application/x-www-form-urlencoded'))throw Error('format');if(Number(req.headers['content-length'])>4096)throw Error('size');if(req.body!==undefined){const raw=Buffer.isBuffer(req.body)?req.body.toString('utf8'):typeof req.body==='string'?req.body:new URLSearchParams(req.body).toString();if(Buffer.byteLength(raw)>4096)throw Error('size');return new URLSearchParams(raw);}let size=0,chunks=[];for await(const chunk of req){const b=Buffer.isBuffer(chunk)?chunk:Buffer.from(chunk);size+=b.length;if(size>4096)throw Error('size');chunks.push(b);}return new URLSearchParams(Buffer.concat(chunks).toString('utf8'));}
 const regCookie=insecure?'datalab_local_registration':'__Host-datalab_registration';
 const registrations=new Map(), regByEmail=new Map();
 function clearRegistration(token){const c=registrations.get(token);if(c&&regByEmail.get(c.email)===token)regByEmail.delete(c.email);registrations.delete(token);}
@@ -109,8 +110,9 @@ async function register(req,res,pathname){
  }
  return registrationPage(req,res,200,generic,true);
 }
+function csp(nonce){return "default-src 'none'; script-src "+(nonce?"'nonce-"+nonce+"'":"'none'")+"; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'";}
 const server=http.createServer(async(req,res)=>{
- res.setHeader('Cache-Control','no-store, private');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','same-origin');res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'");
+ res.setHeader('Cache-Control','no-store, private');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','same-origin');res.setHeader('Content-Security-Policy',csp());
  if(!insecure)res.setHeader('Strict-Transport-Security','max-age=31536000');
  const pathname=(req.url||'/').split('?')[0]; const get=req.method==='GET'||req.method==='HEAD';
  try{
@@ -124,14 +126,15 @@ const server=http.createServer(async(req,res)=>{
  if(get&&pathname==='/data-cleaning'){const account=await accountFor(req);if(!account)return redirect(res,'/login');const q=new URL(req.url,'http://localhost').searchParams;if(!q.has('new')&&!q.has('workspace'))return redirect(res,'/dashboard');return send(req,res,200,personalPage(workspace,account));}
  if(req.method==='POST'&&pathname==='/login'){
   if(!originOK(req))return loginPage(req,res,403,'Request not allowed. Open the login page directly.');
-  if(!await stagingAuth.limit('global',100)){res.setHeader('Retry-After','900');return loginPage(req,res,429,'Too many attempts. Try again in 15 minutes.');}
+  const source=loginSource(req);if(!await stagingAuth.limit('source:'+source,60)){res.setHeader('Retry-After','900');return loginPage(req,res,429,'Too many attempts from this connection. Try again in 15 minutes.');}
   let fields;try{fields=await body(req);}catch{return loginPage(req,res,400,'Invalid login request.');}
   const name=(fields.get('username')||'').trim().toLowerCase(),pass=fields.get('password')||'';
   if(name.length>254||pass.length>256)return loginPage(req,res,401,'Incorrect username or password.');
-  if(!await stagingAuth.limit('account:'+crypto.createHash('sha256').update(name).digest('hex'),10)){res.setHeader('Retry-After','900');return loginPage(req,res,429,'Too many attempts. Try again in 15 minutes.');}
-  const u=await store.user(name), ownHash=name===username?hash:u?.password_hash;
-  const hp=(ownHash||hash).split(':');const actual=await new Promise((resolve,reject)=>crypto.scrypt(pass,Buffer.from(hp[1],'hex'),64,(err,key)=>err?reject(err):resolve(key)));
-  if(!ownHash||!u?.active||!crypto.timingSafeEqual(actual,Buffer.from(hp[2],'hex')))return loginPage(req,res,401,'Incorrect username or password.');
+  const accountKey=crypto.createHash('sha256').update(name).digest('hex'),pairBucket='source-account:'+crypto.createHash('sha256').update(source+':'+accountKey).digest('hex');if(!await stagingAuth.limit(pairBucket,10)||!await stagingAuth.limit('account:'+accountKey,60)){res.setHeader('Retry-After','900');return loginPage(req,res,429,'Too many attempts. Try again in 15 minutes.');}
+  const u=await store.user(name), ownHash=u?.password_hash;
+  const usableHash=typeof ownHash==='string'&&/^scrypt:[a-f0-9]{32}:[a-f0-9]{128}$/i.test(ownHash);const hp=(usableHash?ownHash:hash).split(':');const actual=await new Promise((resolve,reject)=>crypto.scrypt(pass,Buffer.from(hp[1],'hex'),64,(err,key)=>err?reject(err):resolve(key)));
+  if(!usableHash||!u?.active||!crypto.timingSafeEqual(actual,Buffer.from(hp[2],'hex')))return loginPage(req,res,401,'Incorrect username or password.');
+  try{await stagingAuth.reset(pairBucket);await stagingAuth.reset('account:'+accountKey);}catch{console.error('Login limiter reset failed');}
   return await startSession(req,res,name);
  }
  if(req.method==='POST'&&pathname==='/otp/request'){

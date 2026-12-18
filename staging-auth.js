@@ -17,4 +17,5 @@ async function create(token,id,expires){await request('datalab_sessions',{expire
 async function remove(token){if(/^[a-f0-9]{64}$/.test(token))await request('datalab_sessions',{token_hash:'eq.'+digest(token)},'DELETE');}
 async function revoke(id){await request('datalab_sessions',{account_id:'eq.'+id},'DELETE');}
 async function limit(bucket,max){return await request('rpc/datalab_take_login_attempt',{},'POST',{p_bucket:bucket,p_max:max})===true;}
-module.exports={get,create,remove,revoke,limit};
+async function reset(bucket){await request('datalab_login_limits',{bucket:'eq.'+bucket},'DELETE');}
+module.exports={get,create,remove,revoke,limit,reset};
